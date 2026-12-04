@@ -15,7 +15,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="Quomerce report template 1.0">
+<meta name="generator" content="Quomerce report template 1.1">
 <!-- Two to four words: the report's name and the shop, e.g. "Navigation audit myshop.com". -->
 <title>{{Report name}} {{shop host}}</title>
 <meta name="description" content="{{One sentence: what the report found.}}">
@@ -404,7 +404,7 @@ img { max-width: 100%; }
 
 .qm-priorities .qm-chips { margin-top: 6px; }
 
-/* ── Chips: certainty, who fixes it, effort ────────────────────────────── */
+/* ── Chips: certainty, who fixes it, complexity ────────────────────────────── */
 .qm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .qm-chip {
@@ -438,8 +438,8 @@ img { max-width: 100%; }
 .qm-chip[data-certainty="likely"]::before { --b2: rgb(var(--accent)); }
 .qm-chip[data-certainty="certain"]::before { --b2: rgb(var(--accent)); --b3: rgb(var(--accent)); }
 
-/* Effort: a dot, quick in jade, medium in ochre, large in ink. */
-.qm-chip[data-effort]::before {
+/* Complexity: a dot, easy in jade, medium in ochre, complex in ink. */
+.qm-chip[data-complexity]::before {
   content: "";
   width: 7px;
   height: 7px;
@@ -447,8 +447,8 @@ img { max-width: 100%; }
   background: rgb(var(--accent));
 }
 
-.qm-chip[data-effort="medium"]::before { background: rgb(var(--medium)); }
-.qm-chip[data-effort="large"]::before { background: rgb(var(--fg) / 0.55); }
+.qm-chip[data-complexity="medium"]::before { background: rgb(var(--medium)); }
+.qm-chip[data-complexity="complex"]::before { background: rgb(var(--fg) / 0.55); }
 
 /* ── Contents ──────────────────────────────────────────────────────────── */
 .qm-toc ol {
@@ -786,7 +786,7 @@ img { max-width: 100%; }
 
 .qm-note strong { color: rgb(var(--fg)); }
 
-/* ── The plan: three horizons, each a sheet of boxes to tick ───────────── */
+/* ── The plan: easy, medium, complex, each a sheet of boxes to tick ───── */
 .qm-plan {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -967,7 +967,7 @@ img { max-width: 100%; }
         <h3><a href="#{{section-id}}">{{The change, in shop words}}</a></h3>
         <p>{{Why, in one sentence with one number and its base.}}</p>
         <div class="qm-chips">
-          <span class="qm-chip" data-effort="{{quick|medium|large}}">{{Quick fix | 2–6 weeks | After the season}}</span>
+          <span class="qm-chip" data-complexity="{{easy|medium|complex}}">{{Easy | Medium | Complex}}</span>
           <span class="qm-chip">{{Developer | Content | Marketing}}</span>
         </div>
       </li>
@@ -983,7 +983,6 @@ img { max-width: 100%; }
       <li><a href="#moves"><span></span>{{How shoppers move through the shop}}</a></li>
       <li><a href="#{{section-id}}"><span>1</span>{{Area title}}</a></li>
       <li><a href="#plan"><span></span>{{Plan}}</a></li>
-      <li><a href="#measure"><span></span>{{How to measure the effect}}</a></li>
       <li><a href="#limits"><span></span>{{Limits of this analysis}}</a></li>
       <li><a href="#sources"><span></span>{{Sources}}</a></li>
     </ol>
@@ -1037,7 +1036,8 @@ img { max-width: 100%; }
         <!-- certain = counted in the shop's data; likely = seen in recordings; check = a lead to confirm. -->
         <span class="qm-chip" data-certainty="{{certain|likely|check}}">{{Counted in the data | Seen in recordings | To check}}</span>
         <span class="qm-chip">{{Who fixes it: Developer | Content | Marketing}}</span>
-        <span class="qm-chip" data-effort="{{quick|medium|large}}">{{Quick fix | 2–6 weeks | After the season}}</span>
+        <!-- easy = settings and content; medium = theme or templates; complex = structure, addresses, product data. Never a date or a duration. -->
+        <span class="qm-chip" data-complexity="{{easy|medium|complex}}">{{Easy | Medium | Complex}}</span>
       </div>
     </div>
 
@@ -1082,50 +1082,34 @@ img { max-width: 100%; }
     </div>
   </section>
 
-  <!-- ── Plan: three horizons. Quick = settings and content; medium = theme or template; large = structure, addresses, after the busy season. ── -->
+  <!-- ── Plan: every change under its complexity. Easy = settings and content; medium = theme or templates; complex = structure, addresses, product data. No deadlines, dates or durations. ── -->
   <section class="qm-section" id="plan">
     <div class="qm-section-head">
       <h2>{{Plan}}</h2>
-      <p class="qm-thesis">{{When to do what, e.g. quick fixes before the holidays, the menu and addresses after the season.}}</p>
+      <p class="qm-thesis">{{Where to start, in one sentence, e.g. The easy changes are settings and content; the menu structure is the complex one.}}</p>
     </div>
     <div class="qm-plan">
       <section class="qm-plan-col">
-        <h3>{{Quick fixes}}</h3>
-        <p>{{Up to 2 weeks · settings and content}}</p>
+        <h3>{{Easy}}</h3>
+        <p>{{Settings and content}}</p>
         <ul class="qm-checklist">
           <li>{{Task}}</li>
         </ul>
       </section>
       <section class="qm-plan-col">
         <h3>{{Medium}}</h3>
-        <p>{{2–6 weeks · changes to the theme}}</p>
+        <p>{{Theme or templates}}</p>
         <ul class="qm-checklist">
           <li>{{Task}}</li>
         </ul>
       </section>
       <section class="qm-plan-col">
-        <h3>{{Larger}}</h3>
-        <p>{{After the season · structure and addresses}}</p>
+        <h3>{{Complex}}</h3>
+        <p>{{Structure, addresses, product data}}</p>
         <ul class="qm-checklist">
           <li>{{Task}}</li>
         </ul>
       </section>
-    </div>
-  </section>
-
-  <!-- ── How to measure: today's value of each figure a change should move. ── -->
-  <section class="qm-section" id="measure">
-    <div class="qm-section-head">
-      <h2>{{How to measure the effect}}</h2>
-      <p class="qm-thesis">{{Compare 2–4 weeks after each change with the values below, and what is unusual about the base period.}}</p>
-    </div>
-    <div class="qm-table-wrap">
-      <table class="qm-table">
-        <thead><tr><th>{{Figure}}</th><th class="num">{{Today}} ({{period}})</th><th>{{Change it tracks}}</th></tr></thead>
-        <tbody>
-          <tr><td>{{Session conversion on phones}}</td><td class="num">{{2.52%}}</td><td>{{all}}</td></tr>
-        </tbody>
-      </table>
     </div>
   </section>
 
