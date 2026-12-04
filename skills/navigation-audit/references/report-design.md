@@ -45,7 +45,7 @@ class names are the contract.
 | Section | `qm-section` with an `id`, `qm-section-head`, `h2`, `qm-thesis` | Every part after the cover. An area's `h2` starts with `<span class="qm-num">1</span>`; other sections have no number. |
 | Figure strip | `qm-strip` > `qm-cell` > `qm-cell-label`, `qm-figure`, `qm-cell-hint` | Three or four headline figures in the summary, rarely elsewhere. `is-down` / `is-up` on a hint colour a change; `<small>` in a figure holds the comparison ("vs 3.80%"). |
 | Top changes | `qm-priorities` > `li` > `h3 a`, `p`, `qm-chips` | The summary's five changes, linked to their sections. |
-| Chips | `qm-chip` with `data-certainty` (`certain`, `likely`, `check`) or `data-effort` (`quick`, `medium`, `large`) | Under an area's thesis: level, who fixes it, size. Under each top change: size and who. |
+| Chips | `qm-chip` with `data-certainty` (`certain`, `likely`, `check`) or `data-complexity` (`easy`, `medium`, `complex`) | Under an area's thesis: level, who fixes it, complexity. Under each top change: complexity and who. |
 | Contents | `qm-toc` | One row per section after it; areas carry their number in the `span`. |
 | Facts | `qm-facts` (or `qm-list` in plain text) | What we see: one fact per item, a bold lead-in when there are several kinds. |
 | Block | `qm-block`, `qm-block-title` with the `i-see` or `i-where` icon | "What we see" and "Where to see it". |
@@ -54,9 +54,9 @@ class names are the contract.
 | Picture | `qm-shot` (add `qm-shot--phone` for a phone screen) > `img`, `figcaption` | A screenshot you saved. Two or three side by side: wrap them in `qm-shots`. |
 | Picture link | `qm-shot` > `qm-shot-link` | A picture you saw but could not save: a heatmap or recording in Quomerce. |
 | Bars | `qm-chart` > `qm-chart-title`, `qm-bars` > `li style="--v:NN%"`, `qm-chart-note` | Shares and reach: entry pages, next steps, click rates, how far views scroll. `--v` is the bar's length: the share itself, or the value against the largest row. `is-focus` marks the row the text is about, `is-bad` a row that is the problem, `is-muted` a row that is context. The note names the source and period. |
-| Table | `qm-table-wrap` > `qm-table`, `class="num"` on figures | The proposed menu, the measurement table, anything with columns. |
+| Table | `qm-table-wrap` > `qm-table`, `class="num"` on figures | The proposed menu, anything with columns. |
 | Note | `qm-note` | A caveat ("correlation, not cause") or how to read something. Not for findings. |
-| Plan | `qm-plan` > `qm-plan-col` > `h3`, `p`, `qm-checklist` | Three horizons with boxes to tick. |
+| Plan | `qm-plan` > `qm-plan-col` > `h3`, `p`, `qm-checklist` | Three columns, easy, medium and complex, with boxes to tick. No dates or durations. |
 | Sources | `qm-sources` | Recordings with date, device and how they came in; reports used, in words; shop pages. |
 | Footer | `qm-footer` | The wordmark and one line. Always. |
 
@@ -96,6 +96,10 @@ href="#i-…"/></svg>`: `i-recording`, `i-page`, `i-heatmap`, `i-data`, `i-see`,
   an empty page".
 - **Changes** are instructions for this shop, one line each, in the imperative: what, where, on
   which device.
+- **No deadlines, dates or durations** for a change: not "in two weeks", "by Friday", "before the
+  holidays" or "after the season". Its complexity, easy, medium or complex, is all the report says
+  about how big it is. Dates belong only to the data (the period, a recording's day) and the
+  masthead.
 - No tool names, ids, SQL or industry averages in the text. Sources name reports in words ("paths
   after each page type", "entry pages", "heatmaps of …").
 
@@ -113,9 +117,9 @@ href="#i-…"/></svg>`: `i-recording`, `i-page`, `i-heatmap`, `i-data`, `i-see`,
 | Links | Recording: · Page: · Heatmap: · Open in Quomerce | Nagranie: · Strona: · Heatmapa: · Otwórz w Quomerce | Aufnahme: · Seite: · Heatmap: · In Quomerce öffnen |
 | Level | Counted in the data · Seen in recordings · To check | Policzone w danych · Widziane w nagraniach · Do sprawdzenia | In den Daten gezählt · In Aufnahmen gesehen · Zu prüfen |
 | Who | Developer · Shop content · Marketing · Payments · Tracking setup | Programista · Treści w sklepie · Marketing · Płatności · Konfiguracja śledzenia | Entwickler · Shop-Inhalte · Marketing · Zahlungen · Tracking-Einrichtung |
-| Size | Quick fix · 2–6 weeks · After the season | Szybka poprawka · 2–6 tygodni · Po sezonie | Schnelle Korrektur · 2–6 Wochen · Nach der Saison |
-| Plan | Plan · Quick fixes · Medium · Larger | Plan wdrożenia · Szybkie poprawki · Średnie · Większe | Plan · Schnelle Korrekturen · Mittel · Größer |
-| Measure | How to measure the effect · Figure · Today · Change it tracks | Jak zmierzyć efekt · Wskaźnik · Dziś · Której zmiany dotyczy | Wie man die Wirkung misst · Kennzahl · Heute · Zugehörige Änderung |
+| Complexity | Easy · Medium · Complex | Łatwe · Średnie · Złożone | Einfach · Mittel · Komplex |
+| Plan | Plan · Easy · Medium · Complex | Plan wdrożenia · Łatwe · Średnie · Złożone | Plan · Einfach · Mittel · Komplex |
+| Plan columns | Settings and content · Theme or templates · Structure, addresses, product data | Ustawienia i treści · Motyw lub szablony · Struktura, adresy, dane produktów | Einstellungen und Inhalte · Theme oder Vorlagen · Struktur, Adressen, Produktdaten |
 | End | Limits of this analysis · Sources · Recordings · Quomerce reports used · Shop pages | Ograniczenia analizy · Źródła · Nagrania sesji · Raporty Quomerce użyte w audycie · Strony sklepu | Grenzen dieser Analyse · Quellen · Aufnahmen · Verwendete Quomerce-Berichte · Shop-Seiten |
 | Sign-in note | Recordings open after signing in to Quomerce. | Nagrania otwierają się po zalogowaniu do Quomerce. | Aufnahmen öffnen sich nach der Anmeldung bei Quomerce. |
 | Footer | Prepared with Quomerce from recordings of real shoppers and the live shop. | Przygotowano w Quomerce na podstawie nagrań prawdziwych klientów i żywej strony sklepu. | Mit Quomerce erstellt, aus Aufnahmen echter Kunden und dem Live-Shop. |

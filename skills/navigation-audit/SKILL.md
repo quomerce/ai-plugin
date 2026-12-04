@@ -1,6 +1,6 @@
 ---
 name: navigation-audit
-description: Audit how shoppers find their way around an online shop - search, the menu, category lists, filters and paging, the home page, the product page layout on phones, and ad landing pages - from Quomerce paths, heatmaps and recordings and the live shop, and deliver it as a Quomerce-branded report (one HTML file that prints to PDF) with the top changes in order, the evidence for each, a plan and today's figures to measure against. Use when someone asks for a navigation, UX, layout, mobile or findability audit, why shoppers get lost or leave category pages, whether search, the menu or filters work, what to change on a landing page, or wants an audit or report on a shop to hand to its owner or team.
+description: Audit how shoppers find their way around an online shop - search, the menu, category lists, filters and paging, the home page, the product page layout on phones, and ad landing pages - from Quomerce paths, heatmaps and recordings and the live shop, and deliver it as a Quomerce-branded report (one HTML file that prints to PDF) with the top changes in order, the evidence for each and a plan sorted by complexity. Use when someone asks for a navigation, UX, layout, mobile or findability audit, why shoppers get lost or leave category pages, whether search, the menu or filters work, what to change on a landing page, or wants an audit or report on a shop to hand to its owner or team.
 license: MIT
 compatibility: Needs the Quomerce MCP server (https://api.quomerce.com/mcp) and an app that can write a file or show an HTML page. A browser tool (Playwright MCP or the app's own browser) reads the live shop and takes its screenshots; Quomerce SQL and Node.js help.
 metadata:
@@ -32,7 +32,7 @@ check in each area, and `references/report-design.md` before you write the repor
 - The period: the last 28 whole days, ending yesterday. If tracking started later, from its first
   day. Recordings: the last 14 days, so there is something to watch.
 - `tracking_calendar` for the period: a sale (Black Friday, a summer sale) or a holiday changes
-  traffic and lists. Say so under **Limits**, and plan big changes for after the busy season.
+  traffic and lists. Say so under **Limits**.
 - The reader: write in the language the person writes in, unless they say the report is for someone
   who reads another (a Polish shop's owner: Polish). "Prepared by" is the name the person gives,
   else Quomerce.
@@ -121,13 +121,13 @@ it.
 - Each change is for this shop: name its menu items, labels, pages and links. Check live that it is
   not there already. No dark patterns (fake countdowns, pre-ticked extras), and no change of
   addresses without redirects and the person who looks after search engines.
-- Who fixes it: developer, shop content, marketing. How big: a **quick fix** (settings and content,
-  up to two weeks), **2–6 weeks** (the theme or template), or **after the season** (structure,
-  addresses, product data).
-- Rank by shoppers reached × how hard it stops them × effort, cheap first when close. The top five
-  go in the summary.
-- For every change, the figure it should move and its value today, from a tool or query that can be
-  run again: that table is how the `did-it-work` skill will judge it later.
+- Who fixes it: developer, shop content, marketing. How complex: **easy** (settings and content),
+  **medium** (the theme or template), or **complex** (structure, addresses, product data).
+- Complexity is all the report says about a change's size. Give no deadlines, dates, durations or guesses of how long
+  a change takes ("two weeks", "before the holidays", "after the season"), here or anywhere in the
+  report.
+- Rank by shoppers reached × how hard it stops them × complexity, easier first when close. The top
+  five go in the summary.
 
 ## 7. Write the report
 
@@ -139,12 +139,11 @@ Follow `references/report-design.md`. Its parts, in order:
 3. **Contents.** 4. **Where the data comes from.** 5. **How shoppers move:** devices, doors, next
    steps, search.
 6. **The areas**, most shoppers first. Each: the problem in shop words as its title, one or two
-   sentences with the number, the level, owner and size; **What we see**; **Where to see it**
+   sentences with the number, the level, owner and complexity; **What we see**; **Where to see it**
    (recordings, pages, heatmaps); a screenshot, a link card or bars; **What to change**, numbered.
-7. **Plan:** quick fixes, 2–6 weeks, after the season, as boxes to tick.
-8. **How to measure:** figure, today's value, the change it tracks.
-9. **Limits:** period, consent, sale season, correlation, nothing tested yet.
-10. **Sources:** every recording, report and page the findings rest on.
+7. **Plan:** every change under easy, medium or complex, as boxes to tick. No dates.
+8. **Limits:** period, consent, sale season, correlation, nothing tested yet.
+9. **Sources:** every recording, report and page the findings rest on.
 
 As long as the evidence, no longer: three to six facts and three to six changes per area. No tool
 names, ids or SQL in the text.
@@ -160,8 +159,8 @@ not the report again. Mention once that **Save as PDF** at the top prints it on 
 - **One area** ("audit our search", "is our menu any good", "review this landing page"): steps 1
   and 2 for what concerns it, steps 3 to 6 for that area, and the same report with one area,
   without the plan columns.
-- **Before and after:** after changes went live, run the `did-it-work` skill for each, against the
-  **How to measure** table of the earlier report.
+- **Before and after:** after changes went live, run the `did-it-work` skill for each; it picks
+  the figure to compare from what the change was for.
 - **Another report in this design:** when the person wants the findings of `whats-broken` or
   `sell-more` as a document, use the same template and `references/report-design.md`, one area
   section per finding.
