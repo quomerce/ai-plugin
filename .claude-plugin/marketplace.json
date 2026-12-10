@@ -12,7 +12,7 @@
       "name": "quomerce",
       "source": "./",
       "description": "Audit an online shop's navigation, product pages and purchase path from real Quomerce recordings and the live shop, and get a report with the changes that matter most.",
-      "version": "2.0.0"
+      "version": "2.0.1"
     }
   ]
 }

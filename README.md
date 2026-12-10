@@ -25,7 +25,7 @@ and connects to MCP servers. See [Install](#install).
 
 Each one writes a report in the Quomerce design: the top changes in order, the evidence for each
 (counted in your data, seen in recordings, tried on your shop), and a plan sorted by complexity
-(easy, medium, complex). One HTML file that prints to PDF. Ask for one part ("is our size choice
+(easy, medium, complex). One HTML file. Ask for one part ("is our size choice
 clear?", "why do people leave at delivery?") and you get the same report about that part.
 
 ## How it works
