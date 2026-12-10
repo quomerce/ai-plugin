@@ -8,8 +8,8 @@
   component you do not use. scripts/build-report.mjs does the replacing and embeds the pictures.
   The components and how to write for them: references/report-design.md.
 
-  One file, no scripts beyond the print button, fonts from Google Fonts with system fallbacks. It
-  reads on a phone, follows the reader's light or dark setting on screen, and prints on A4 in light.
+  One file, no scripts, fonts from Google Fonts with system fallbacks. It reads on a phone and
+  follows the reader's light or dark setting.
 -->
 <html lang="{{en|pl|de}}">
 <head>
@@ -195,7 +195,7 @@ img { max-width: 100%; }
   color: var(--text-muted);
 }
 
-/* ── Masthead: the wordmark, the kind of report, and a print button ───── */
+/* ── Masthead: the wordmark and the kind of report ─────────────────────── */
 .qm-masthead {
   display: flex;
   align-items: center;
@@ -233,25 +233,6 @@ img { max-width: 100%; }
   color: var(--text-muted);
   text-align: right;
 }
-
-.qm-print {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 12px;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-sm);
-  background: rgb(var(--surface));
-  color: rgb(var(--fg));
-  font: 500 13px/1 var(--font-sans);
-  cursor: pointer;
-  transition: border-color 140ms ease, transform 160ms var(--ease-out);
-}
-
-.qm-print:active { transform: scale(0.97); }
-
-@media (hover: hover) { .qm-print:hover { border-color: rgb(var(--fg) / 0.3); } }
 
 /* ── Cover: the one dark ink panel, with a spectral glow in its corner ─── */
 .qm-ink {
@@ -874,26 +855,6 @@ img { max-width: 100%; }
   .qm-shots { grid-template-columns: 1fr 1fr; gap: 12px; }
 }
 
-/* ── Paper: A4, always light, nothing interactive ──────────────────────── */
-@page { size: A4; margin: 14mm 14mm 16mm; }
-
-@media print {
-  body { background: #fff; font-size: 10.5pt; line-height: 1.5; }
-  .qm-report { max-width: none; padding: 0; }
-  .qm-print { display: none; }
-  .qm-ink, .qm-chip, .qm-bar, .qm-bar::after, .qm-num, .qm-priorities > li::before, .qm-changes > li::before, .qm-note {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-  .qm-strip, .qm-priorities, .qm-block--change, .qm-chart, .qm-table-wrap, .qm-plan-col, .qm-link, .qm-shot-link { background: #fff; }
-  .qm-section { margin-top: 28px; padding-top: 22px; }
-  .qm-strip { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
-  .qm-toc { break-after: page; }
-  h2, h3, .qm-section-head, .qm-block-title { break-after: avoid; }
-  figure, .qm-strip, .qm-priorities > li, .qm-block--change, .qm-chart, .qm-plan-col, .qm-table tr, .qm-facts > li, .qm-changes > li, .qm-note { break-inside: avoid; }
-  .qm-table-wrap { overflow: visible; }
-  a { text-decoration: none; }
-}
 </style>
 </head>
 <body>
@@ -907,20 +868,18 @@ img { max-width: 100%; }
   <symbol id="i-see" viewBox="0 0 16 16"><path d="M1.6 8s2.3-4.4 6.4-4.4S14.4 8 14.4 8s-2.3 4.4-6.4 4.4S1.6 8 1.6 8z"/><circle cx="8" cy="8" r="1.9"/></symbol>
   <symbol id="i-where" viewBox="0 0 16 16"><path d="M6.6 9.4a2.9 2.9 0 0 0 4.1 0l2-2a2.9 2.9 0 0 0-4.1-4.1l-.9.9"/><path d="M9.4 6.6a2.9 2.9 0 0 0-4.1 0l-2 2a2.9 2.9 0 0 0 4.1 4.1l.9-.9"/></symbol>
   <symbol id="i-change" viewBox="0 0 16 16"><path d="M3 8h9.5M9 4.5 12.5 8 9 11.5"/></symbol>
-  <symbol id="i-print" viewBox="0 0 16 16"><path d="M4.5 6V2.5h7V6M4.5 11.5h-2v-5h11v5h-2"/><path d="M4.5 9.5h7v4h-7z"/></symbol>
 </svg>
 
 <main class="qm-report">
 <!-- report:start -->
 
-  <!-- ── Masthead. "Save as PDF" in the report's language (see the labels table). ── -->
+  <!-- ── Masthead. ── -->
   <header class="qm-masthead">
     <a class="qm-wordmark" href="https://www.quomerce.com" aria-label="Quomerce">
       <svg aria-hidden="true"><use href="#qm-logo"/></svg><span>Quomerce</span>
     </a>
     <div class="qm-masthead-meta">
       <span>{{Report name}} · {{Date the report was written}}</span>
-      <button class="qm-print" type="button" onclick="window.print()"><svg class="qm-i" aria-hidden="true"><use href="#i-print"/></svg>{{Save as PDF}}</button>
     </div>
   </header>
 

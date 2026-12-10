@@ -4,7 +4,7 @@
 // The body is the HTML that goes inside <main> (masthead to footer, see
 // references/report-design.md). Pictures it names with a relative src
 // (images/home-phone.png) are embedded as data URIs, so the result is one file
-// to send, open or print. Nothing is fetched and nothing outside the body's
+// to send or open. Nothing is fetched and nothing outside the body's
 // folder is read.
 //
 //   node scripts/build-report.mjs --body body.html --out report.html \

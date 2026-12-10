@@ -1,11 +1,11 @@
 ---
 name: navigation-audit
-description: Audit how shoppers find their way around an online shop - search, the menu, category lists, filters and paging, the home page, the product page layout on phones, and ad landing pages - from Quomerce paths, heatmaps and recordings and the live shop, and deliver it as a Quomerce-branded report (one HTML file that prints to PDF) with the top changes in order, the evidence for each and a plan sorted by complexity. Use when someone asks for a navigation, UX, layout, mobile or findability audit, why shoppers get lost or leave category pages, whether search, the menu or filters work, what to change on a landing page, or wants an audit or report on a shop to hand to its owner or team.
+description: Audit how shoppers find their way around an online shop - search, the menu, category lists, filters and paging, the home page, the product page layout on phones, and ad landing pages - from Quomerce paths, heatmaps and recordings and the live shop, and deliver it as a Quomerce-branded report (one HTML file) with the top changes in order, the evidence for each and a plan sorted by complexity. Use when someone asks for a navigation, UX, layout, mobile or findability audit, why shoppers get lost or leave category pages, whether search, the menu or filters work, what to change on a landing page, or wants an audit or report on a shop to hand to its owner or team.
 license: MIT
 compatibility: Needs the Quomerce MCP server (https://api.quomerce.com/mcp) and an app that can write a file or show an HTML page. A browser tool (Playwright MCP or the app's own browser) reads the live shop and takes its screenshots; Quomerce SQL and Node.js help.
 metadata:
   author: Quomerce
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Navigation and layout audit
@@ -152,7 +152,7 @@ Save it as `<host>-navigation-audit-<YYYY-MM-DD>.html` in the working folder, or
 asks, and build it with `scripts/build-report.mjs` where you can run Node (it embeds the pictures
 and flags placeholders left). Where your app can publish or show an HTML page (an artifact, a
 canvas), do that too. In the chat, give the five top changes in five lines and where the report is,
-not the report again. Mention once that **Save as PDF** at the top prints it on A4.
+not the report again.
 
 ## Narrower requests
 

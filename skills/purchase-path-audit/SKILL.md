@@ -1,11 +1,11 @@
 ---
 name: purchase-path-audit
-description: Audit the way from product to order on an online shop (adding to the cart, the cart, checkout with its form, delivery and signing in, payment and the thank-you page) to find the steps where shoppers who meant to buy are lost and why, from the Quomerce funnel, forms, paths and recordings and the live shop on a phone, and deliver it as a Quomerce-branded report (one HTML file that prints to PDF) with the top changes in order, the evidence for each and a plan sorted by complexity. Use when someone asks for a checkout, cart, conversion or CRO audit, why shoppers abandon the cart or checkout, why people do not finish buying, why payments fail, where the funnel leaks, or wants an audit of the buying process to hand to a shop's owner or team.
+description: Audit the way from product to order on an online shop (adding to the cart, the cart, checkout with its form, delivery and signing in, payment and the thank-you page) to find the steps where shoppers who meant to buy are lost and why, from the Quomerce funnel, forms, paths and recordings and the live shop on a phone, and deliver it as a Quomerce-branded report (one HTML file) with the top changes in order, the evidence for each and a plan sorted by complexity. Use when someone asks for a checkout, cart, conversion or CRO audit, why shoppers abandon the cart or checkout, why people do not finish buying, why payments fail, where the funnel leaks, or wants an audit of the buying process to hand to a shop's owner or team.
 license: MIT
 compatibility: Needs the Quomerce MCP server (https://api.quomerce.com/mcp) and an app that can write a file or show an HTML page. A browser tool (Playwright MCP or the app's own browser) walks the live shop and takes its screenshots; Quomerce SQL and Node.js help.
 metadata:
   author: Quomerce
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Purchase path audit
@@ -172,7 +172,7 @@ Save it as `<host>-purchase-path-audit-<YYYY-MM-DD>.html` in the working folder,
 asks, and build it with `scripts/build-report.mjs` where you can run Node (it embeds the pictures and
 flags placeholders left). Where your app can publish or show an HTML page (an artifact, a canvas), do
 that too. In the chat, give the five top changes in five lines and where the report is, not the
-report again. Mention once that **Save as PDF** at the top prints it on A4.
+report again.
 
 ## Narrower requests
 

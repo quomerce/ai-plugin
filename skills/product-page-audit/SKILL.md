@@ -1,11 +1,11 @@
 ---
 name: product-page-audit
-description: Audit an online shop's product pages, to find why shoppers open a product and do not add it to the cart, from Quomerce funnel, paths, heatmaps and recordings and the live shop on a phone (the first screen, choosing a variant, the buy button, price, delivery and returns, photos, reviews, sold-out products, products viewed a lot but rarely added), and deliver it as a Quomerce-branded report (one HTML file that prints to PDF) with the top changes in order, the evidence for each and a plan sorted by complexity. Use when someone asks for a product page audit or review, why shoppers do not add to cart, why a product does not sell, what to change on a product page, or how product pages work on phones.
+description: Audit an online shop's product pages, to find why shoppers open a product and do not add it to the cart, from Quomerce funnel, paths, heatmaps and recordings and the live shop on a phone (the first screen, choosing a variant, the buy button, price, delivery and returns, photos, reviews, sold-out products, products viewed a lot but rarely added), and deliver it as a Quomerce-branded report (one HTML file) with the top changes in order, the evidence for each and a plan sorted by complexity. Use when someone asks for a product page audit or review, why shoppers do not add to cart, why a product does not sell, what to change on a product page, or how product pages work on phones.
 license: MIT
 compatibility: Needs the Quomerce MCP server (https://api.quomerce.com/mcp) and an app that can write a file or show an HTML page. A browser tool (Playwright MCP or the app's own browser) reads the live shop and takes its screenshots; Quomerce SQL and Node.js help.
 metadata:
   author: Quomerce
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Product page audit
@@ -168,7 +168,7 @@ Save it as `<host>-product-page-audit-<YYYY-MM-DD>.html` in the working folder, 
 asks, and build it with `scripts/build-report.mjs` where you can run Node (it embeds the pictures and
 flags placeholders left). Where your app can publish or show an HTML page (an artifact, a canvas), do
 that too. In the chat, give the five top changes in five lines and where the report is, not the
-report again. Mention once that **Save as PDF** at the top prints it on A4.
+report again.
 
 ## Narrower requests
 

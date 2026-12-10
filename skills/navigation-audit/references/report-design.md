@@ -6,7 +6,7 @@
 paper, white sheets on hairlines, near-black green ink; jade for links and actions, amethyst for
 data, the bright mint only on the dark cover. Geist for text, Urbanist for titles and big figures,
 the Quomerce mark and wordmark at the top and bottom. It reads on a phone, follows the reader's light
-or dark setting, and prints on A4 in light with **Save as PDF**. Every Quomerce audit (navigation,
+or dark setting. Every Quomerce audit (navigation,
 purchase path, product page) uses it; only the report's name, title and section names differ (see
 **Fixed labels**).
 
@@ -44,7 +44,7 @@ class names are the contract.
 
 | Component | Classes | Use |
 |---|---|---|
-| Masthead | `qm-masthead`, `qm-wordmark`, `qm-print` | The wordmark, the report's name and date, Save as PDF. Always. |
+| Masthead | `qm-masthead`, `qm-wordmark` | The wordmark, the report's name and date. Always. |
 | Cover | `qm-cover qm-ink`, `qm-kicker`, `qm-lead`, `qm-cover-meta` | The shop's host, the title, the answer in one or two sentences, then period, sessions, orders, prepared by. Always. |
 | Section | `qm-section` with an `id`, `qm-section-head`, `h2`, `qm-thesis` | Every part after the cover. An area's `h2` starts with `<span class="qm-num">1</span>`; other sections have no number. |
 | Figure strip | `qm-strip` > `qm-cell` > `qm-cell-label`, `qm-figure`, `qm-cell-hint` | Three or four headline figures in the summary, rarely elsewhere. `is-down` / `is-up` on a hint colour a change; `<small>` in a figure holds the comparison ("vs 3.80%"). |
@@ -66,7 +66,7 @@ class names are the contract.
 
 Icons are drawn once in the sprite and used as `<svg class="qm-i" aria-hidden="true"><use
 href="#i-…"/></svg>`: `i-recording`, `i-page`, `i-heatmap`, `i-data`, `i-see`, `i-where`, `i-change`,
-`i-print`; the mark is `#qm-logo`.
+the mark is `#qm-logo`.
 
 ## Pictures
 
@@ -112,7 +112,6 @@ href="#i-…"/></svg>`: `i-recording`, `i-page`, `i-heatmap`, `i-data`, `i-see`,
 
 | Key | English | Polski | Deutsch |
 |---|---|---|---|
-| Print button | Save as PDF | Zapisz jako PDF | Als PDF speichern |
 | Report name: navigation | Navigation audit | Audyt nawigacji | Navigations-Audit |
 | Report name: purchase path | Purchase path audit | Audyt ścieżki zakupu | Kaufprozess-Audit |
 | Report name: product page | Product page audit | Audyt karty produktu | Produktseiten-Audit |
@@ -144,10 +143,8 @@ Another language: translate these the same way, short and plain.
 ## Sharing
 
 - In a Claude app that publishes pages (artifacts), publish the built file: it already follows the
-  page rules (colour tokens with a dark mode, fonts from Google Fonts, no scripts but the print
-  button, readable at phone width).
-- Elsewhere, give the person the file's path. It opens in any browser, and **Save as PDF** prints
-  it on A4.
+  page rules (colour tokens with a dark mode, fonts from Google Fonts, no scripts, readable at phone width).
+- Elsewhere, give the person the file's path. It opens in any browser.
 - Recording and heatmap links open only for people signed in to Quomerce with access to the shop.
   The Sources section says so; for a reader without access, the screenshots and the text have to
   carry the finding on their own.
