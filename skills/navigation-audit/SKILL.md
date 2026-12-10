@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Quomerce MCP server (https://api.quomerce.com/mcp) and an app that can write a file or show an HTML page. A browser tool (Playwright MCP or the app's own browser) reads the live shop and takes its screenshots; Quomerce SQL and Node.js help.
 metadata:
   author: Quomerce
-  version: "1.0.0"
+  version: "2.0.0"
 ---
 
 # Navigation and layout audit
@@ -131,7 +131,7 @@ it.
 
 ## 7. Write the report
 
-Follow `references/report-design.md`. Its parts, in order:
+Follow `references/report-design.md` (the navigation labels). Its parts, in order:
 
 1. **Cover:** the shop, the title, the answer in one or two sentences, the period, sessions, orders,
    who prepared it.
@@ -159,11 +159,12 @@ not the report again. Mention once that **Save as PDF** at the top prints it on 
 - **One area** ("audit our search", "is our menu any good", "review this landing page"): steps 1
   and 2 for what concerns it, steps 3 to 6 for that area, and the same report with one area,
   without the plan columns.
-- **Before and after:** after changes went live, run the `did-it-work` skill for each; it picks
-  the figure to compare from what the change was for.
-- **Another report in this design:** when the person wants the findings of `whats-broken` or
-  `sell-more` as a document, use the same template and `references/report-design.md`, one area
-  section per finding.
+- **Product pages in depth** ("why do shoppers not add to cart?"): the `product-page-audit` skill.
+  **From the cart to the order** (cart, checkout, payment): `purchase-path-audit`. This audit keeps
+  the product page's layout on phones as one area.
+- **Before and after:** once changes are live, run the audit again on a period of the same length
+  that starts on the change day, with `tracking_calendar` for both, and compare the same figures,
+  each with its base.
 - **No browser:** work from heatmap pictures and recordings, mark what you could not try as **to
   check**, and say in **Limits** that the live shop was not opened.
 - **No file:** an app that can neither write a file nor show a page gets the same report as

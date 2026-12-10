@@ -1,10 +1,14 @@
+<!-- Copied from shared/report-design.md by scripts/sync-shared.mjs. Edit that file, not this one. -->
+
 # The Quomerce report
 
 `assets/report-template.html` is the Quomerce report: the dashboard's look on paper. Warm-neutral
 paper, white sheets on hairlines, near-black green ink; jade for links and actions, amethyst for
 data, the bright mint only on the dark cover. Geist for text, Urbanist for titles and big figures,
 the Quomerce mark and wordmark at the top and bottom. It reads on a phone, follows the reader's light
-or dark setting, and prints on A4 in light with **Save as PDF**.
+or dark setting, and prints on A4 in light with **Save as PDF**. Every Quomerce audit (navigation,
+purchase path, product page) uses it; only the report's name, title and section names differ (see
+**Fixed labels**).
 
 Keep it as it is: the `<style>`, the icon sprite, the colours, fonts and the logo. Add no scripts,
 no other stylesheets, no trackers and no other brand's logo (write the shop's name as text). A report
@@ -20,7 +24,7 @@ that needs something the components do not have is said in words, not with new C
 2. Build:
 
    ```bash
-   node <this skill>/scripts/build-report.mjs --body body.html --out <host>-navigation-audit-<date>.html --lang pl --title "Audyt nawigacji myshop.pl" --description "One sentence: what the report found."
+   node <this skill>/scripts/build-report.mjs --body body.html --out <host>-<skill name>-<date>.html --lang pl --title "Audyt nawigacji myshop.pl" --description "One sentence: what the report found."
    ```
 
    It puts the body into the template, embeds the pictures so the report is one file, and warns
@@ -30,8 +34,8 @@ that needs something the components do not have is said in words, not with new C
 `<!-- report:end -->` with the body, and fill in `<html lang>`, `<title>` and the description. Keep
 the pictures in `images/` next to the file and send the folder, or embed them as `data:` URIs.
 
-**Title:** two to four words, the report and the shop: "Audyt nawigacji myshop.pl",
-"Navigation audit myshop.com".
+**Title:** two to four words, the report's name and the shop: "Audyt nawigacji myshop.pl",
+"Purchase path audit myshop.com", "Audyt karty produktu myshop.pl".
 
 ## Components
 
@@ -53,7 +57,7 @@ class names are the contract.
 | Remedy | `qm-block qm-block--change` > `qm-changes` | What to change, numbered. The last block of every area. |
 | Picture | `qm-shot` (add `qm-shot--phone` for a phone screen) > `img`, `figcaption` | A screenshot you saved. Two or three side by side: wrap them in `qm-shots`. |
 | Picture link | `qm-shot` > `qm-shot-link` | A picture you saw but could not save: a heatmap or recording in Quomerce. |
-| Bars | `qm-chart` > `qm-chart-title`, `qm-bars` > `li style="--v:NN%"`, `qm-chart-note` | Shares and reach: entry pages, next steps, click rates, how far views scroll. `--v` is the bar's length: the share itself, or the value against the largest row. `is-focus` marks the row the text is about, `is-bad` a row that is the problem, `is-muted` a row that is context. The note names the source and period. |
+| Bars | `qm-chart` > `qm-chart-title`, `qm-bars` > `li style="--v:NN%"`, `qm-chart-note` | Shares and reach: entry pages, funnel steps, next steps, click rates, how far views scroll. `--v` is the bar's length: the share itself, or the value against the largest row. `is-focus` marks the row the text is about, `is-bad` a row that is the problem, `is-muted` a row that is context. The note names the source and period. |
 | Table | `qm-table-wrap` > `qm-table`, `class="num"` on figures | The proposed menu, anything with columns. |
 | Note | `qm-note` | A caveat ("correlation, not cause") or how to read something. Not for findings. |
 | Plan | `qm-plan` > `qm-plan-col` > `h3`, `p`, `qm-checklist` | Three columns, easy, medium and complex, with boxes to tick. No dates or durations. |
@@ -82,8 +86,9 @@ href="#i-…"/></svg>`: `i-recording`, `i-page`, `i-heatmap`, `i-data`, `i-see`,
 
 ## Writing
 
-- **The shop's words.** Its menu labels, list names and buttons, quoted as the shop writes them
-  ("Mata do jogi", „Dodaj do koszyka”), not "PLP", "PDP" or "CTA".
+- **The shop's words.** Its menu labels, list names, buttons, fields and messages, quoted as the
+  shop writes them ("Mata do jogi", „Dodaj do koszyka”), not "PLP", "PDP", "CTA" or a field's
+  technical name (`client_phone`).
 - **Short and plain.** Lead with the answer. One idea per sentence. No "seamless", "leverage",
   "optimise the experience", no superlatives, no blame.
 - **Numbers** with their base and period, at least once per section ("8,584 list views in 1,368
@@ -108,10 +113,17 @@ href="#i-…"/></svg>`: `i-recording`, `i-page`, `i-heatmap`, `i-data`, `i-see`,
 | Key | English | Polski | Deutsch |
 |---|---|---|---|
 | Print button | Save as PDF | Zapisz jako PDF | Als PDF speichern |
-| Report name | Navigation audit | Audyt nawigacji | Navigations-Audit |
-| Title | Navigation and layout audit | Audyt nawigacji i layoutu | Audit von Navigation und Layout |
+| Report name: navigation | Navigation audit | Audyt nawigacji | Navigations-Audit |
+| Report name: purchase path | Purchase path audit | Audyt ścieżki zakupu | Kaufprozess-Audit |
+| Report name: product page | Product page audit | Audyt karty produktu | Produktseiten-Audit |
+| Title: navigation | Navigation and layout audit | Audyt nawigacji i layoutu | Audit von Navigation und Layout |
+| Title: purchase path | From product to order: purchase path audit | Od produktu do zamówienia: audyt ścieżki zakupu | Vom Produkt zur Bestellung: Audit des Kaufprozesses |
+| Title: product page | From a view to the cart: product page audit | Od wejścia do koszyka: audyt karty produktu | Vom Aufruf in den Warenkorb: Produktseiten-Audit |
 | Cover meta | Period · Sessions · Orders · Prepared by | Okres · Sesje · Zamówienia · Przygotował(a) | Zeitraum · Sitzungen · Bestellungen · Erstellt von |
-| Sections | Summary · Contents · Where the data comes from · How shoppers move through the shop | Podsumowanie · Spis treści · Skąd dane · Jak klienci poruszają się po sklepie | Zusammenfassung · Inhalt · Woher die Daten stammen · Wie Kunden sich durch den Shop bewegen |
+| Sections | Summary · Contents · Where the data comes from | Podsumowanie · Spis treści · Skąd dane | Zusammenfassung · Inhalt · Woher die Daten stammen |
+| Map section: navigation | How shoppers move through the shop | Jak klienci poruszają się po sklepie | Wie Kunden sich durch den Shop bewegen |
+| Map section: purchase path | How shoppers go from product to order | Jak klienci przechodzą od produktu do zamówienia | Wie Kunden vom Produkt zur Bestellung gehen |
+| Map section: product page | How shoppers use product pages | Jak klienci korzystają z kart produktu | Wie Kunden Produktseiten nutzen |
 | Top changes | The changes with the most impact, in order | Zmiany o największym wpływie, w kolejności | Die wirksamsten Änderungen, nach Reihenfolge |
 | Blocks | What we see · Where to see it · What to change | Co widać · Gdzie to zobaczyć · Co zmienić | Was wir sehen · Wo man es sieht · Was zu ändern ist |
 | Links | Recording: · Page: · Heatmap: · Open in Quomerce | Nagranie: · Strona: · Heatmapa: · Otwórz w Quomerce | Aufnahme: · Seite: · Heatmap: · In Quomerce öffnen |
@@ -119,7 +131,9 @@ href="#i-…"/></svg>`: `i-recording`, `i-page`, `i-heatmap`, `i-data`, `i-see`,
 | Who | Developer · Shop content · Marketing · Payments · Tracking setup | Programista · Treści w sklepie · Marketing · Płatności · Konfiguracja śledzenia | Entwickler · Shop-Inhalte · Marketing · Zahlungen · Tracking-Einrichtung |
 | Complexity | Easy · Medium · Complex | Łatwe · Średnie · Złożone | Einfach · Mittel · Komplex |
 | Plan | Plan · Easy · Medium · Complex | Plan wdrożenia · Łatwe · Średnie · Złożone | Plan · Einfach · Mittel · Komplex |
-| Plan columns | Settings and content · Theme or templates · Structure, addresses, product data | Ustawienia i treści · Motyw lub szablony · Struktura, adresy, dane produktów | Einstellungen und Inhalte · Theme oder Vorlagen · Struktur, Adressen, Produktdaten |
+| Plan columns: navigation | Settings and content · Theme or templates · Structure, addresses, product data | Ustawienia i treści · Motyw lub szablony · Struktura, adresy, dane produktów | Einstellungen und Inhalte · Theme oder Vorlagen · Struktur, Adressen, Produktdaten |
+| Plan columns: purchase path | Settings and content · Theme or templates · Checkout, payments, integrations | Ustawienia i treści · Motyw lub szablony · Checkout, płatności, integracje | Einstellungen und Inhalte · Theme oder Vorlagen · Checkout, Zahlungen, Integrationen |
+| Plan columns: product page | Settings and content · Theme or templates · Product data and structure | Ustawienia i treści · Motyw lub szablony · Dane produktów i struktura | Einstellungen und Inhalte · Theme oder Vorlagen · Produktdaten und Struktur |
 | End | Limits of this analysis · Sources · Recordings · Quomerce reports used · Shop pages | Ograniczenia analizy · Źródła · Nagrania sesji · Raporty Quomerce użyte w audycie · Strony sklepu | Grenzen dieser Analyse · Quellen · Aufnahmen · Verwendete Quomerce-Berichte · Shop-Seiten |
 | Sign-in note | Recordings open after signing in to Quomerce. | Nagrania otwierają się po zalogowaniu do Quomerce. | Aufnahmen öffnen sich nach der Anmeldung bei Quomerce. |
 | Footer | Prepared with Quomerce from recordings of real shoppers and the live shop. | Przygotowano w Quomerce na podstawie nagrań prawdziwych klientów i żywej strony sklepu. | Mit Quomerce erstellt, aus Aufnahmen echter Kunden und dem Live-Shop. |
