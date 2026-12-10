@@ -11,8 +11,8 @@
     {
       "name": "quomerce",
       "source": "./",
-      "description": "Find what is broken for your shoppers, where your shop can sell more, and whether a change worked, by watching real Quomerce recordings and testing the live shop.",
-      "version": "1.0.0"
+      "description": "Audit an online shop's navigation, product pages and purchase path from real Quomerce recordings and the live shop, and get a report with the changes that matter most.",
+      "version": "2.0.0"
     }
   ]
 }

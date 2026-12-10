@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "quomerce",
   "displayName": "Quomerce",
-  "description": "Find what is broken for your shoppers, where your shop can sell more, and whether a change worked, by watching real Quomerce recordings and testing the live shop.",
-  "version": "1.0.0",
+  "description": "Audit an online shop's navigation, product pages and purchase path from real Quomerce recordings and the live shop, and get a report with the changes that matter most.",
+  "version": "2.0.0",
   "homepage": "https://www.quomerce.com",
   "repository": "https://github.com/quomerce/ai-plugin",
   "license": "MIT",
@@ -12,8 +12,9 @@
     "conversion",
     "session-replay",
     "checkout",
-    "upsell",
-    "cross-sell",
+    "cro",
+    "ux-audit",
+    "product-page",
     "shopify",
     "idosell"
   ]
