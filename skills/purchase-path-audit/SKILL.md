@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Quomerce MCP server (https://api.quomerce.com/mcp) and an app that can write a file or show an HTML page. A browser tool (Playwright MCP or the app's own browser) walks the live shop and takes its screenshots; Quomerce SQL and Node.js help.
 metadata:
   author: Quomerce
-  version: "2.0.1"
+  version: "2.0.2"
 ---
 
 # Purchase path audit
@@ -58,7 +58,7 @@ Call these together; they do not depend on each other:
 | `tracking_forms` | the checkout form field by field (drop, error and refill rates, the messages shown), the cart's code field, the sign-in form |
 | `tracking_leaks` | `payment_method`, `checkout_error` and `tracking_gap` leaks, with recordings |
 | `tracking_issue_groups` with `status: "priority"`, `section: "sales"` | errors on cart and checkout pages that cost orders |
-| `tracking_behaviours` (no `key`) | `seen_in_recordings`: problems already seen in recordings on the cart and checkout |
+| `tracking_behaviours` (no `key`) | `seen_in_recordings`: problems an AI model reported on the cart and checkout, leads to check, not findings |
 | SQL, `references/sql.md` | baskets near the free-delivery threshold, products taken out, messages in the cart, delivery choice |
 
 Read the funnel first for what the shop reports, before reading any rate:
@@ -126,6 +126,9 @@ than two live tests: to `shop-tester`.
 - Every place keeps only facts that are counted, seen or tried. Give each one level: **counted**
   (the main claim is a number from the data), **seen** (shown in recordings, two of three), **to
   check** (one recording, or a lead you could not try).
+- A problem Quomerce reported is none of these until you saw it yourself. Judge again whether it is
+  real and how much it got in the way, in your own words; never copy its text or severity
+  (**Problems Quomerce reports are leads** in `references/quomerce-basics.md`).
 - Count only now, with one number and its base: "38 of 410 shoppers who reached checkout on a phone,
   10–23 Nov". Money only where a tool priced it (a leak, an issue's revenue impact), with "about";
   never add up the money of different findings. Under about 200 sessions or 10 orders, say "too few
@@ -162,7 +165,8 @@ Follow `references/report-design.md` (the purchase path labels). Its parts, in o
    it** (recordings, pages); a screenshot, a link card or bars; **What to change**, numbered.
 7. **Plan:** every change under easy, medium or complex, as boxes to tick. No dates.
 8. **Limits:** period, consent, steps or orders the shop does not report, sale season, correlation,
-   what was not tried live (and that no order was placed).
+   what was not tried live (and that no order was placed), problems Quomerce reported that you left
+   out and why.
 9. **Sources:** every recording, report and page the findings rest on.
 
 As long as the evidence, no longer: three to six facts and three to six changes per place. No tool
