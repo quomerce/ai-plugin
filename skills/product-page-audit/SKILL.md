@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Quomerce MCP server (https://api.quomerce.com/mcp) and an app that can write a file or show an HTML page. A browser tool (Playwright MCP or the app's own browser) reads the live shop and takes its screenshots; Quomerce SQL and Node.js help.
 metadata:
   author: Quomerce
-  version: "2.0.1"
+  version: "2.0.2"
 ---
 
 # Product page audit
@@ -57,7 +57,7 @@ Call these together, on phones (`device: "mobile"`) unless said otherwise:
 | `tracking_entry_pages` with `entry_page_type: "product"` | product pages as doors: how many sessions land on one, leave after it, reach the cart; the busiest product paths |
 | `tracking_next_steps` with `point: "product"`, phone and computer | after a product: another product, back to a list, the cart, a delivery or returns page, or nothing |
 | `tracking_highlights` with `stage: "product"` | shoppers who clearly wanted a product and did not add it, with why: `long_look`, `compared`, `rage_clicks`, `dead_clicks`, `came_back`, `stuck` |
-| `tracking_behaviours` (no `key`) | `seen_in_recordings` on product pages; `list_ping_pong` and `dead_end`, where they happen and whether they convert worse |
+| `tracking_behaviours` (no `key`) | `seen_in_recordings` on product pages (problems an AI model reported: leads to check, not findings); `list_ping_pong` and `dead_end`, where they happen and whether they convert worse |
 | `tracking_issue_groups` with `status: "priority"`, `section: "sales"` | errors on product pages that cost orders. Only these: an error shoppers do not notice is not this audit's |
 | SQL, `references/product-page.md` | each busy product's add rate, presses of the buy button that added nothing, sold-out pages, what the pages say about delivery and returns |
 
@@ -127,6 +127,9 @@ confirms is **to check**, or it goes. More than about six recordings in all: han
 - Every part keeps only facts that are counted, seen or tried. Give each one level: **counted** (the
   main claim is a number from the data), **seen** (shown in recordings, two of three), **to check**
   (one recording, or a lead you could not try).
+- A problem Quomerce reported is none of these until you saw it yourself. Judge again whether it is
+  real and how much it got in the way, in your own words; never copy its text or severity
+  (**Problems Quomerce reports are leads** in `references/quomerce-basics.md`).
 - A product that sells less than others is not a finding by itself. Name what on its page differs
   from a similar product that sells, and show a shopper meeting it.
 - Each change is for this shop: name its products, buttons, tabs and texts. Check live that it is not
@@ -158,7 +161,7 @@ Follow `references/report-design.md` (the product page labels). Its parts, in or
    (recordings, pages, heatmaps); a screenshot, a link card or bars; **What to change**, numbered.
 7. **Plan:** every change under easy, medium or complex, as boxes to tick. No dates.
 8. **Limits:** period, consent, steps the shop does not report, sale season, correlation, what was
-   not tried live.
+   not tried live, problems Quomerce reported that you left out and why.
 9. **Sources:** every recording, report and page the findings rest on.
 
 As long as the evidence, no longer: three to six facts and three to six changes per part. No tool
