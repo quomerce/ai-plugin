@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Quomerce MCP server (https://api.quomerce.com/mcp) and an app that can write a file or show an HTML page. A browser tool (Playwright MCP or the app's own browser) reads the live shop and takes its screenshots; Quomerce SQL and Node.js help.
 metadata:
   author: Quomerce
-  version: "2.0.1"
+  version: "2.0.2"
 ---
 
 # Navigation and layout audit
@@ -49,7 +49,7 @@ Before any page, learn where shoppers come in and where they go next. Call these
 | `tracking_next_steps` with `point` = `home`, `category`, `search`, `product` | the first step after each page type: a product, another list, search, or nothing |
 | `tracking_traffic_sources`, then `tracking_entry_pages` with `channel: "paid_search"` (and `paid_social`) | the paid landings, and how they do against the shop |
 | `tracking_leaks` | `paid_landing` and `broken_page` leaks are navigation leads with recordings |
-| `tracking_behaviours` (no `key`) | `list_ping_pong` (three or more products opened from a list and left within seconds) and `dead_end` (a page left at once for the one before), with where they happen and whether they convert worse; `seen_in_recordings` for layout problems already seen |
+| `tracking_behaviours` (no `key`) | `list_ping_pong` (three or more products opened from a list and left within seconds) and `dead_end` (a page left at once for the one before), with where they happen and whether they convert worse; `seen_in_recordings`: layout problems an AI model reported, leads to check, not findings |
 | SQL, `references/sql.md` | search use and what it does to buying; "not found" pages; how deep shoppers page through lists |
 
 From this, write down in a few lines: the share of phones, the doors in order, the page type after
@@ -118,6 +118,9 @@ it.
 - Every area keeps only facts that are counted, seen or tried. Give each area one level:
   **counted** (the main claim is a number from the data), **seen** (shown in recordings, two of
   three), **to check** (one recording, or a lead you could not try).
+- A problem Quomerce reported is none of these until you saw it yourself. Judge again whether it is
+  real and how much it got in the way, in your own words; never copy its text or severity
+  (**Problems Quomerce reports are leads** in `references/quomerce-basics.md`).
 - Each change is for this shop: name its menu items, labels, pages and links. Check live that it is
   not there already. No dark patterns (fake countdowns, pre-ticked extras), and no change of
   addresses without redirects and the person who looks after search engines.
@@ -142,7 +145,8 @@ Follow `references/report-design.md` (the navigation labels). Its parts, in orde
    sentences with the number, the level, owner and complexity; **What we see**; **Where to see it**
    (recordings, pages, heatmaps); a screenshot, a link card or bars; **What to change**, numbered.
 7. **Plan:** every change under easy, medium or complex, as boxes to tick. No dates.
-8. **Limits:** period, consent, sale season, correlation, nothing tested yet.
+8. **Limits:** period, consent, sale season, correlation, nothing tested yet, problems Quomerce
+   reported that you left out and why.
 9. **Sources:** every recording, report and page the findings rest on.
 
 As long as the evidence, no longer: three to six facts and three to six changes per area. No tool

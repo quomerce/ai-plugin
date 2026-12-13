@@ -28,7 +28,7 @@ These tools hand you sessions worth watching, each with the moment that matters:
 |---|---|
 | `tracking_highlights` | shoppers who clearly wanted to buy and did not, with why (paid twice, rage clicks, compared, stuck, paused at a field, came back, left the cart…) and when. `stage` filters where they got to; `group` lists all of one kind |
 | `tracking_leaks` | where the shop measurably loses money, each with up to 6 recordings at the moment it went wrong |
-| `tracking_behaviours` | without `key`: `seen_in_recordings`, problems a model already saw in recordings, with the sessions. With `key`: where a behaviour happens and sessions to watch. Only `verdict: "converts_worse"` is a problem |
+| `tracking_behaviours` | without `key`: `seen_in_recordings`, problems an AI model reported from recordings, with the sessions: leads to check, not findings (below). With `key`: where a behaviour happens and sessions to watch. Only `verdict: "converts_worse"` is a problem |
 | `tracking_issue_groups`, then `tracking_issue` | errors that cost orders; one group's trend, pages, browsers and the sessions it hit |
 | `tracking_sessions` | any group you can describe: `reached_step` / `not_step` (reached 3, not 6 = started checkout, no order), `url`, `entry_path`, `journey`, `clicked_selector` + `clicked_path`, `behaviour`, `has_errors`, `has_frustration`, `device`, `browser`, `country`, `payment_method`… |
 | `tracking_next_steps`, then `tracking_next_step_detail` | what shoppers did right after the cart, checkout, payment or a product: the pages they escaped to, with sessions |
@@ -52,6 +52,25 @@ Recordings are kept 30 days for visits that reached the cart or checkout or met 
 visits that viewed a product, 7 for other browsing. A session with no recording still has its story.
 If almost no session has a recording, the shop's cookie banner probably never tells Quomerce about
 consent: say so once, under **Missing data**, and work from stories.
+
+## Problems Quomerce reports are leads
+
+`seen_in_recordings` lists problems an AI model reported after watching recordings. It can be wrong,
+even after its own checks: it misreads a page still loading, a masked field, a screen after the
+shopper had left, or normal shopping (two in the cart cost twice as much; a field fixed in seconds).
+Its `severity`, `description`, `seen_in` and `fix_suggestion` are its guesses, not facts. Highlights,
+leaks, behaviours and issues come from rules, but they too only say where to look.
+
+For every reported problem you use:
+
+1. Read two or three of its `sessions`: the story, then a screenshot at its `at`.
+2. Try it on the live shop where you can.
+3. Judge it again: did it happen as described, did it block buying or make it harder, how many
+   shoppers did it touch, how serious is it. Write your own words and severity; never copy the
+   model's.
+4. Keep it only if you saw it yourself, and lower what is minor. Drop what is false, normal shopping
+   or about speed. Say in one line under **Limits** which reported problems you dropped and why: the
+   shop's owner sees them in the dashboard.
 
 ## Numbers, when you need them
 

@@ -23,6 +23,8 @@ Report in at most 200 words:
 
 - what most of them went through, with how many of the sessions you watched show it ("9 of 14"), in
   shop words ("the delivery options never load after the postcode is typed");
+- when the lead is a problem Quomerce reported: whether the recordings show it (yes, partly, no) and
+  what the report may have misread; "no" is an answer, not a failure;
 - the two or three recordings that show it best, each as its link with `?at=<moment>`;
 - what is normal shopping and not a problem;
 - what the recordings cannot tell.
