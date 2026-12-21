@@ -22,15 +22,16 @@ and connects to MCP servers. See [Install](#install).
 | [`navigation-audit`](skills/navigation-audit/SKILL.md) | "Audit the navigation of myshop.com." "Why do people leave our category pages?" "Is our search any good on phones?" | Maps where shoppers come in and where they go next, reads the heatmaps of the main pages, watches recordings, reads the menu, search, lists and product page on a phone, and writes the changes that help shoppers find what they came for. |
 | [`product-page-audit`](skills/product-page-audit/SKILL.md) | "Audit our product pages." "Why do people look at products and not add them to the cart?" "Why does this product not sell?" | Finds the products viewed most and added least, presses of the buy button that added nothing, sold-out pages and the questions shoppers leave the page to answer (delivery, returns, sizes), reads the heatmaps, watches recordings and checks the pages on a phone. |
 | [`purchase-path-audit`](skills/purchase-path-audit/SKILL.md) | "Audit our checkout." "Why do people abandon the cart?" "Why do payments fail?" "Where does our funnel leak?" | Follows shoppers from the cart through the checkout form, delivery, signing in and payment to the order, field by field and method by method, watches the ones who stopped, and walks the same way on your shop as a guest, stopping before the order. |
+| [`data-query`](skills/data-query/SKILL.md) | "How many orders came from phones last week?" "At what hours do people buy?" "How long do buyers take to decide?" | Answers a quick question with a figure: from Quomerce's own tools where one fits, otherwise with a query over your shop's data, and says the period and what was counted. No report. |
 
-Each one writes a report in the Quomerce design: the top changes in order, the evidence for each
+Each audit writes a report in the Quomerce design: the top changes in order, the evidence for each
 (counted in your data, seen in recordings, tried on your shop), and a plan sorted by complexity
 (easy, medium, complex). One HTML file. Ask for one part ("is our size choice
 clear?", "why do people leave at delivery?") and you get the same report about that part.
 
 ## How it works
 
-Every skill follows the same loop:
+Every audit follows the same loop:
 
 1. **Map** the part of the shop it audits in Quomerce: how many shoppers reach each step, where they
    go next, the heatmaps, shoppers who clearly wanted to buy and did not, errors that cost orders.
@@ -160,6 +161,7 @@ skills/                 the skills, in the Agent Skills format
   product-page-audit/
   purchase-path-audit/  each with assets/report-template.html (the Quomerce report) and
                         scripts/build-report.mjs (fills it, embeds the pictures)
+  data-query/           quick questions answered with a figure, no report
 agents/                 two helpers for apps that run subagents: session-watcher, shop-tester
 shared/                 what several skills need, copied into each skill that uses it
 
@@ -189,7 +191,8 @@ data. See the [Privacy Policy](https://www.quomerce.com/privacy) and
 
 - Edit `shared/`, never the copies in the skills: `shared/*.md` is copied into `references/`, the
   report template into `assets/`, the report builder into `scripts/`, of every skill
-  (`product-page.md` only into the two skills that use it, see `scripts/sync-shared.mjs`). Then run
+  (`data-query` gets only `quomerce-basics.md`, `product-page.md` goes only into the two skills that
+  use it; see `ONLY` in `scripts/sync-shared.mjs`). Then run
   `node scripts/sync-shared.mjs`.
 - `node scripts/check.mjs` checks the skills against the Agent Skills format, the references, assets
   and scripts they name, the copies, the report template's markers, and that every manifest carries
