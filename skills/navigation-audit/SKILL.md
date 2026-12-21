@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Quomerce MCP server (https://api.quomerce.com/mcp) and an app that can write a file or show an HTML page. A browser tool (Playwright MCP or the app's own browser) reads the live shop and takes its screenshots; Quomerce SQL and Node.js help.
 metadata:
   author: Quomerce
-  version: "2.0.3"
+  version: "2.1.0"
 ---
 
 # Navigation and layout audit

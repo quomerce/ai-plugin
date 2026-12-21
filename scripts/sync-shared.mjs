@@ -21,8 +21,13 @@ const root = new URL('..', import.meta.url).pathname;
 const check = process.argv.includes('--check');
 
 // Shared files only some skills use. Every other shared file goes to every skill.
+const AUDITS = ['navigation-audit', 'product-page-audit', 'purchase-path-audit'];
 const ONLY = {
   'product-page.md': ['product-page-audit', 'purchase-path-audit'],
+  'live-testing.md': AUDITS,
+  'report-design.md': AUDITS,
+  'report-template.html': AUDITS,
+  'build-report.mjs': AUDITS,
 };
 const FOLDER = { '.md': 'references', '.html': 'assets', '.mjs': 'scripts' };
 const banner = (file) =>
