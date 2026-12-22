@@ -1,4 +1,4 @@
-<!-- Copied from shared/checkout-sql.md by scripts/sync-shared.mjs. Edit that file, not this one. -->
+<!-- Copied from shared/purchase-path-sql.md by scripts/sync-shared.mjs. Edit that file, not this one. -->
 
 # Queries for the purchase path
 

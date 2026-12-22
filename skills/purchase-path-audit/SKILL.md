@@ -1,6 +1,6 @@
 ---
 name: purchase-path-audit
-description: Audit the way from product to order on an online shop (adding to the cart, the cart, checkout with its form, delivery and signing in, payment and the thank-you page) to find the steps where shoppers who meant to buy are lost and why, from the Quomerce funnel, forms, paths and recordings and the live shop on a phone, and deliver it as a Quomerce-branded report (one HTML file) with the top changes in order, the evidence for each and a plan sorted by complexity. Use when someone asks for a conversion, funnel or CRO audit, why people do not finish buying, where the funnel leaks between a product and the order, or wants an audit of the whole buying process to hand to a shop's owner or team. For the cart and checkout alone in depth, use checkout-audit; for the whole shop, full-audit.
+description: Audit the way from product to order on an online shop (adding to the cart, the cart, checkout with its form, delivery and signing in, payment and the thank-you page) to find the steps where shoppers who meant to buy are lost and why, from the Quomerce funnel, forms, paths and recordings and the live shop on a phone, and deliver it as a Quomerce-branded report (one HTML file) with the top changes in order, the evidence for each and a plan sorted by complexity. Use when someone asks for a checkout, cart, conversion or CRO audit, why shoppers abandon the cart or checkout, why people do not finish buying, why payments fail, which form field, delivery or payment method causes trouble, where the funnel leaks, or wants an audit of the buying process to hand to a shop's owner or team.
 license: MIT
 compatibility: Needs the Quomerce MCP server (https://api.quomerce.com/mcp) and an app that can write a file or show an HTML page. A browser tool (Playwright MCP or the app's own browser) walks the live shop and takes its screenshots; Quomerce SQL and Node.js help.
 metadata:
@@ -29,8 +29,8 @@ them" is in. Say nothing about page speed or loading times: from recordings, slo
 look the same.
 
 Read `references/quomerce-basics.md` before the first Quomerce call, `references/live-testing.md`
-before you open the shop, `references/checkout-sql.md` before writing SQL, `references/checkout-stages.md` for what to
-check at each step from the cart on, `references/product-page.md` for adding to the cart, and
+before you open the shop, `references/purchase-path-sql.md` before writing SQL,
+`references/purchase-path-stages.md` for what to check at each step from the cart on, `references/product-page.md` for adding to the cart, and
 `references/report-design.md` before you write the report.
 
 ## 1. The shop, the period, the reader
@@ -53,13 +53,14 @@ Call these together; they do not depend on each other:
 |---|---|
 | `tracking_funnel` with `breakdown: "device"` | each step's conversion and loss, phones against computers, and `stuck_at_payment` |
 | `tracking_funnel` with `breakdown: "payment_method"` | how often each payment method ends in an order |
+| `tracking_funnel` with `breakdown: "browser"` | a step that fails on one browser (an in-app browser, an old Safari) |
 | `tracking_next_steps` with `point` = `cart`, `checkout`, `payment`, `account` | where shoppers go after each step: on, back to a product, to a delivery or returns page, to sign in, or nothing |
 | `tracking_highlights` (no filter) | `by_stage` and `by_reason`: who wanted to buy and stopped, where, and why |
 | `tracking_forms` | the checkout form field by field (drop, error and refill rates, the messages shown), the cart's code field, the sign-in form |
 | `tracking_leaks` | `payment_method`, `checkout_error` and `tracking_gap` leaks, with recordings |
 | `tracking_issue_groups` with `status: "priority"`, `section: "sales"` | errors on cart and checkout pages that cost orders |
 | `tracking_behaviours` (no `key`) | `seen_in_recordings`: problems already seen in recordings on the cart and checkout |
-| SQL, `references/checkout-sql.md` | baskets near the free-delivery threshold, products taken out, messages in the cart, delivery choice |
+| SQL, `references/purchase-path-sql.md` | baskets near the free-delivery threshold, products taken out, messages in the cart, delivery choice |
 
 Read the funnel first for what the shop reports, before reading any rate:
 
@@ -75,7 +76,7 @@ Then write down in a few lines: the share of phones; how many shoppers reach eac
 the next, in shoppers, not only in rates, per device; the step that loses the most shoppers who had
 a product in the cart; and **the four to seven places to dig into**, the most shoppers first. The
 usual places are adding to the cart, the cart, the checkout form, delivery, signing in, payment, and
-errors on the way (`references/checkout-stages.md`). Skip a place the data shows works.
+errors on the way (`references/purchase-path-stages.md`). Skip a place the data shows works.
 
 ## 3. Walk the path as a shopper
 
@@ -83,18 +84,23 @@ On the live shop, on a phone (390 × 844), then once on a computer (1440 × 900)
 (`references/live-testing.md`): close the cookie banner as a shopper would, open the best seller (or
 the busiest product), choose a variant, add it to the cart, open the cart, go to checkout **as a
 guest**, fill the form with plainly fake data, choose delivery, choose payment, and **stop there**.
-Never press the button that places the order, never pay, never create an account. Note what is there
-before judging it:
+Never press the button that places the order, never pay, never create an account. Go through every
+option, not only the first. Note what is there before judging it:
 
 - **When the full price is known:** the first screen where the delivery cost and the total appear.
 - **The cart:** the button to go on (first screen or not), the code field, the free-delivery line,
   what changing the quantity and removing a product do.
 - **Account:** whether buying as a guest is offered, where, and whether it is the first option.
-- **The form:** how many fields, which are required, the keyboard each opens, autofill, what an empty
-  send and one mistake show and where, whether what was typed stays.
-- **Delivery:** the methods, their costs before choosing, the pickup-point map on a phone.
-- **Payment:** the methods and their order; for the busiest ones, the provider's page up to the
-  first field only, then the browser's back button: is the cart still there?
+- **The form, field by field:** how many fields, which are required, the keyboard each opens,
+  autofill, how the phone number and postcode must be written; send it once empty and once with one
+  mistake in each field that stands out in the data: where the message appears, what it says,
+  whether what was typed stays.
+- **Delivery, every method:** its cost before choosing, the pickup-point map on a phone (open,
+  search by postcode, close), whether a method disappears or its cost changes after the address.
+- **Payment, every method shoppers use:** the methods and their order; for each, the provider's page
+  up to the first field only, the amount on it, then the browser's back button: is the cart still
+  there, can another method be chosen?
+- **Terms and consents:** what must be ticked, where, and what an unticked box shows.
 - **Anything that covers** a button (a chat bubble, the cookie banner, a pop-up).
 
 Take a phone screenshot of each thing that becomes a finding, as a file (see **Pictures** in
@@ -106,7 +112,8 @@ For every place, two or three recordings that show the problem:
 
 - `tracking_sessions` narrows to them: `reached_step` with `not_step` (`reached_step: 2, not_step: 3`
   = added to the cart, never started checkout; `reached_step: 3, not_step: 6` = started checkout, no
-  order), `device`, `payment_method`, `url`, `has_frustration`.
+  order; `reached_step: 4, not_step: 6` = chose how to pay, no order), `device`, `browser`,
+  `payment_method`, `url`, `has_frustration`, `has_errors`.
 - `tracking_highlights` with `stage` (`cart`, `checkout`, `payment`) or a `reason` (`left_cart`,
   `cart_removed`, `form_pause`, `form_errors`, `left_checkout`, `left_payment`, `paid_again`,
   `came_back`, `stuck`); a `group` lists all of one kind.
@@ -114,8 +121,10 @@ For every place, two or three recordings that show the problem:
   for one row after a step.
 
 Read each with `tracking_session_story`, then `tracking_session_screenshots` at the moment. Checkout
-pages are masked: what was typed shows as `*`, so watch what the page answered (a message, a field
-marked red, a button that did nothing, the page the shopper came back to). One line each: what the
+pages are masked: what was typed shows as `*`, and in older recordings a field can look empty until
+the shopper leaves it (`references/purchase-path-stages.md`, the form). So watch what the page
+answered (a message, a field marked red, a button that did nothing, the page the shopper came back
+to), and take whether a field was filled from `tracking_forms`, not from the picture. One line each: what the
 shopper tried, what they saw, what they did next, and the link with `?at=`. Say how many of the
 watched recordings show it ("2 of 3"). A place no recording confirms is **to check**, or it goes.
 More than about six recordings in all: hand them to `session-watcher` where your app has it; more
@@ -130,6 +139,9 @@ than two live tests: to `shop-tester`.
   10–23 Nov". Money only where a tool priced it (a leak, an issue's revenue impact), with "about";
   never add up the money of different findings. Under about 200 sessions or 10 orders, say "too few
   to tell".
+- A method or field that does worse is a lead, not a cause: shoppers who pick a slow delivery or
+  type a company name may just be different shoppers. It becomes a finding when recordings or the
+  live test show what went wrong there.
 - Missing data is not a shopper's problem: a step or orders the shop does not report go under
   **Limits**, or become one finding for **Tracking setup** when the gap hides the answer.
 - Each change is for this shop: name its buttons, fields, methods and pages, and quote its messages.
@@ -180,13 +192,15 @@ report again.
   steps 3 to 5 for its places, and the same report with that step's places, without the plan columns.
 - **Payments** ("why do payments fail?"): `stuck_at_payment` and `breakdown: "payment_method"` in
   `tracking_funnel`, the `payment_method` leak, `left_payment` and `paid_again` in the highlights; try
-  each method up to the provider's page only.
+  each method up to the provider's page only; ask the person for the provider's refusal reasons if
+  they have them.
+- **The form** ("which field loses people?"): `tracking_forms` for the checkout form, `form_pause`
+  and `form_errors` with the field as `place`, and the live test of that field.
 - **Why sales dropped:** first `tracking_overview` with `compare: true`, `tracking_calendar` and
   `get_uptime` for the same days. Fewer visitors is a traffic question, not this audit's: say which
   source fell (`tracking_traffic_sources` with `compare: true`). The same visitors buying less: find
   the step that fell, then steps 2 to 5 for that step and the days around the drop.
-- **The product page in depth:** the `product-page-audit` skill. **The cart and checkout in depth**
-  (every field, delivery and payment method): `checkout-audit`. **Finding products** (menu, search,
+- **The product page in depth:** the `product-page-audit` skill. **Finding products** (menu, search,
   lists): `navigation-audit`. **The whole shop in one report:** `full-audit`.
 - **Before and after:** once changes are live, run the audit again on a period of the same length
   that starts on the change day, with `tracking_calendar` for both, and compare the same steps, each

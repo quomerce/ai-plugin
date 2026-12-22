@@ -177,7 +177,7 @@ report again.
   the same report with the parts found, without the plan columns.
 - **One part** ("are our delivery costs clear?", "does the size choice work?"): steps 1 and 2 for
   what concerns it, steps 3 to 6 for that part, the same report with one part.
-- **After the cart** (cart, checkout, payment): the `checkout-audit` skill. **Finding the product**
+- **After the cart** (cart, checkout, payment): the `purchase-path-audit` skill. **Finding the product**
   (menu, search, lists): `navigation-audit`. **The whole shop in one report:** `full-audit`.
 - **Before and after:** once changes are live, run the audit again on a period of the same length
   that starts on the change day, with `tracking_calendar` for both, and compare the same figures,

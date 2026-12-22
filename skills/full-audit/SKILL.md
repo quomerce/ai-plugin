@@ -1,6 +1,6 @@
 ---
 name: full-audit
-description: Run every Quomerce audit on one online shop at once - navigation (search, menu, lists, landing pages), product pages (why shoppers do not add to the cart) and checkout (cart, form, delivery, signing in, payment) - and deliver one Quomerce-branded report (one HTML file) that follows shoppers from the first page to the order, each problem reported once, the top changes in order with the evidence for each and one plan sorted by complexity. Use when someone asks for a full, complete or whole-shop audit, a UX or CRO audit of the entire shop, everything that stops shoppers from buying, or one report covering navigation, product pages and checkout to hand to a shop's owner or team.
+description: Run every Quomerce audit on one online shop at once - navigation (search, menu, lists, landing pages), product pages (why shoppers do not add to the cart) and the purchase path (cart, checkout form, delivery, signing in, payment) - and deliver one Quomerce-branded report (one HTML file) that follows shoppers from the first page to the order, each problem reported once, the top changes in order with the evidence for each and one plan sorted by complexity. Use when someone asks for a full, complete or whole-shop audit, a UX or CRO audit of the entire shop, everything that stops shoppers from buying, or one report covering navigation, product pages and checkout to hand to a shop's owner or team.
 license: MIT
 compatibility: Needs the Quomerce MCP server (https://api.quomerce.com/mcp) and an app that can write a file or show an HTML page. A browser tool (Playwright MCP or the app's own browser) walks the live shop and takes its screenshots; Quomerce SQL, Node.js and subagents (session-watcher, shop-tester) help a lot, as this audit is long.
 metadata:
@@ -16,11 +16,11 @@ the order, in three parts:
 1. **Finding the product** (the `navigation-audit`): the doors, search, the menu, category lists,
    filters, paid landings, broken pages.
 2. **The product page** (the `product-page-audit`): from opening a product to adding it to the cart.
-3. **From the cart to the order** (the `checkout-audit`): the cart, the form, delivery, signing in,
-   payment, the thank-you page.
+3. **From the cart to the order** (the `purchase-path-audit`, from the cart on): the cart, the form,
+   delivery, signing in, payment, the thank-you page.
 
-Together they cover the whole purchase path, so `purchase-path-audit` is not run on its own here: its
-map of the steps becomes this report's overview.
+Adding to the cart belongs to the product page part here, so the purchase path part starts at the
+cart; its map of every step from a product view to the order becomes this report's overview.
 
 Each part is done the way its own audit does it, with the same checklists, and the same rules hold:
 every fact is **counted** in the shop's Quomerce data (with its base and period), **seen** in
@@ -31,8 +31,8 @@ that cost the most shoppers across the whole shop, not three reports stapled tog
 
 Read `references/quomerce-basics.md` before the first Quomerce call and `references/live-testing.md`
 before you open the shop. For each part, its checklist: `references/navigation-areas.md` (with
-`references/navigation-sql.md`), `references/product-page.md`, `references/checkout-stages.md` (with
-`references/checkout-sql.md`). `references/report-design.md` before you write the report.
+`references/navigation-sql.md`), `references/product-page.md`, `references/purchase-path-stages.md` (with
+`references/purchase-path-sql.md`). `references/report-design.md` before you write the report.
 
 ## 1. The shop, the period, the reader
 
@@ -57,7 +57,7 @@ The calls the three audits share, made once:
 | `tracking_overview`, once per device (`mobile`, `desktop`) | sessions, conversion and revenue per device |
 | `tracking_funnel` with `breakdown: "device"` | the whole way, product view to order, phones against computers; which steps the shop reports; `stuck_at_payment` |
 | `tracking_highlights` (no filter) | `by_stage` and `by_reason`: where shoppers who wanted to buy stopped, across the whole shop |
-| `tracking_leaks` | every leak, each going to its part: `paid_landing`, `broken_page` to navigation; `payment_method`, `checkout_error`, `tracking_gap` to checkout |
+| `tracking_leaks` | every leak, each going to its part: `paid_landing`, `broken_page` to navigation; `payment_method`, `checkout_error`, `tracking_gap` to the purchase path |
 | `tracking_issue_groups` with `status: "priority"`, `section: "sales"` | errors that cost orders, each going to the part whose page it breaks |
 | `tracking_behaviours` (no `key`) | `seen_in_recordings`, and `list_ping_pong` and `dead_end`, each going to its part |
 
@@ -72,10 +72,10 @@ Then each part's own map, from its checklist, without repeating the calls above:
   out).
 - **From the cart to the order:** `tracking_funnel` with `breakdown: "payment_method"`,
   `tracking_next_steps` with `point` = `cart`, `checkout`, `payment`, `account`, `tracking_forms`,
-  and the queries in `references/checkout-sql.md`.
+  and the queries in `references/purchase-path-sql.md`.
 
 Read the funnel for what the shop reports before reading any rate (a step with no sessions or fewer
-than the next is not reported; no orders; no payment redirects: see the checkout checklist), and say
+than the next is not reported; no orders; no payment redirects: see the purchase path checklist), and say
 it once under **Limits**.
 
 Write down in a few lines: the share of phones; for every step from a product view to the order, how
@@ -91,7 +91,7 @@ never says the same thing twice:
 
 - **A problem belongs to the part where shoppers meet it.** The product page's layout on phones and
   the buy button are the product page's, not navigation's. Adding to the cart is the product page's;
-  everything after it is the checkout's.
+  everything after it is the purchase path's.
 - **One cause seen in two parts is one finding.** Delivery costs missing on the product page and
   appearing only late in checkout is one finding, placed where most shoppers are lost, with its
   changes in both places. The same for an overlay that covers buttons on every page, or an error
@@ -192,7 +192,7 @@ again.
 ## Narrower requests
 
 - **One part** ("just the checkout", "only navigation"): that part's own skill, `navigation-audit`,
-  `product-page-audit` or `checkout-audit`, gives the deeper report.
+  `product-page-audit` or `purchase-path-audit`, gives the deeper report.
 - **Two parts:** this skill with those parts only; the map and the plan cover just them.
 - **Not enough time or tokens for all of it:** say so before starting, and offer the part that loses
   the most shoppers (from step 2) as its own audit first.

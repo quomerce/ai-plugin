@@ -160,7 +160,7 @@ not the report again.
   and 2 for what concerns it, steps 3 to 6 for that area, and the same report with one area,
   without the plan columns.
 - **Product pages in depth** ("why do shoppers not add to cart?"): the `product-page-audit` skill.
-  **From the cart to the order** (cart, checkout, payment): `checkout-audit`. **The whole shop in one
+  **From the cart to the order** (cart, checkout, payment): `purchase-path-audit`. **The whole shop in one
   report:** `full-audit`. This audit keeps the product page's layout on phones as one area.
 - **Before and after:** once changes are live, run the audit again on a period of the same length
   that starts on the change day, with `tracking_calendar` for both, and compare the same figures,

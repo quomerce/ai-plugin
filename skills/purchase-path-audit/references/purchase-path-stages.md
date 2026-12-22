@@ -1,4 +1,4 @@
-<!-- Copied from shared/checkout-stages.md by scripts/sync-shared.mjs. Edit that file, not this one. -->
+<!-- Copied from shared/purchase-path-stages.md by scripts/sync-shared.mjs. Edit that file, not this one. -->
 
 # What to check, step by step
 
@@ -16,7 +16,7 @@ Two ideas run through all of them:
   them, or to wait for payday. A finding needs what they met: an error, a cost, a field that refused,
   a method that failed. Seen in recordings, tried live.
 
-The queries named here are in `references/checkout-sql.md`.
+The queries named here are in `references/purchase-path-sql.md`.
 
 ## The cart
 
