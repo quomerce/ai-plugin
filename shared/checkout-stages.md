@@ -2,7 +2,7 @@
 
 Each step of the way from the cart to the order lists what to **count**, what to **watch**, what to
 **try** on the live shop, and the changes that usually follow. Adding to the cart, the step before,
-is in `references/product-page.md`. A change belongs in the report only when this shop's numbers,
+belongs to the product page checklist. A change belongs in the report only when this shop's numbers,
 recordings or pages point at it: these are places to look, not a checklist to copy. Phones first.
 
 Two ideas run through all of them:
@@ -14,7 +14,7 @@ Two ideas run through all of them:
   them, or to wait for payday. A finding needs what they met: an error, a cost, a field that refused,
   a method that failed. Seen in recordings, tried live.
 
-The queries named here are in `references/sql.md`.
+The queries named here are in `references/checkout-sql.md`.
 
 ## The cart
 
@@ -61,7 +61,10 @@ first screen, or under suggestions and banners?
 
 **Watch** two or three sessions from `form_errors` or `form_pause` at the field with the highest drop
 rate. Checkout pages are masked in recordings: what the shopper typed shows as `*`, so watch what
-the page answered (a message, a field marked red, the button doing nothing).
+the page answered (a message, a field marked red, the button doing nothing). In recordings made
+before 23 December 2026, typed text shows only once the shopper leaves the field, so a field
+filled just before pressing the button can look empty. An empty-looking field is not proof the
+shopper skipped it: `tracking_forms` (its `blank_rate`) and the page's answer are the evidence.
 
 **Try** fill it on a phone with plainly fake data (`references/live-testing.md`): the keyboard for
 the e-mail, phone and postcode fields; whether the phone's autofill fills the name and the address;

@@ -1,11 +1,11 @@
 ---
 name: purchase-path-audit
-description: Audit the way from product to order on an online shop (adding to the cart, the cart, checkout with its form, delivery and signing in, payment and the thank-you page) to find the steps where shoppers who meant to buy are lost and why, from the Quomerce funnel, forms, paths and recordings and the live shop on a phone, and deliver it as a Quomerce-branded report (one HTML file) with the top changes in order, the evidence for each and a plan sorted by complexity. Use when someone asks for a checkout, cart, conversion or CRO audit, why shoppers abandon the cart or checkout, why people do not finish buying, why payments fail, where the funnel leaks, or wants an audit of the buying process to hand to a shop's owner or team.
+description: Audit the way from product to order on an online shop (adding to the cart, the cart, checkout with its form, delivery and signing in, payment and the thank-you page) to find the steps where shoppers who meant to buy are lost and why, from the Quomerce funnel, forms, paths and recordings and the live shop on a phone, and deliver it as a Quomerce-branded report (one HTML file) with the top changes in order, the evidence for each and a plan sorted by complexity. Use when someone asks for a conversion, funnel or CRO audit, why people do not finish buying, where the funnel leaks between a product and the order, or wants an audit of the whole buying process to hand to a shop's owner or team. For the cart and checkout alone in depth, use checkout-audit; for the whole shop, full-audit.
 license: MIT
 compatibility: Needs the Quomerce MCP server (https://api.quomerce.com/mcp) and an app that can write a file or show an HTML page. A browser tool (Playwright MCP or the app's own browser) walks the live shop and takes its screenshots; Quomerce SQL and Node.js help.
 metadata:
   author: Quomerce
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Purchase path audit
@@ -29,7 +29,7 @@ them" is in. Say nothing about page speed or loading times: from recordings, slo
 look the same.
 
 Read `references/quomerce-basics.md` before the first Quomerce call, `references/live-testing.md`
-before you open the shop, `references/sql.md` before writing SQL, `references/stages.md` for what to
+before you open the shop, `references/checkout-sql.md` before writing SQL, `references/checkout-stages.md` for what to
 check at each step from the cart on, `references/product-page.md` for adding to the cart, and
 `references/report-design.md` before you write the report.
 
@@ -59,7 +59,7 @@ Call these together; they do not depend on each other:
 | `tracking_leaks` | `payment_method`, `checkout_error` and `tracking_gap` leaks, with recordings |
 | `tracking_issue_groups` with `status: "priority"`, `section: "sales"` | errors on cart and checkout pages that cost orders |
 | `tracking_behaviours` (no `key`) | `seen_in_recordings`: problems already seen in recordings on the cart and checkout |
-| SQL, `references/sql.md` | baskets near the free-delivery threshold, products taken out, messages in the cart, delivery choice |
+| SQL, `references/checkout-sql.md` | baskets near the free-delivery threshold, products taken out, messages in the cart, delivery choice |
 
 Read the funnel first for what the shop reports, before reading any rate:
 
@@ -75,7 +75,7 @@ Then write down in a few lines: the share of phones; how many shoppers reach eac
 the next, in shoppers, not only in rates, per device; the step that loses the most shoppers who had
 a product in the cart; and **the four to seven places to dig into**, the most shoppers first. The
 usual places are adding to the cart, the cart, the checkout form, delivery, signing in, payment, and
-errors on the way (`references/stages.md`). Skip a place the data shows works.
+errors on the way (`references/checkout-stages.md`). Skip a place the data shows works.
 
 ## 3. Walk the path as a shopper
 
@@ -185,8 +185,9 @@ report again.
   `get_uptime` for the same days. Fewer visitors is a traffic question, not this audit's: say which
   source fell (`tracking_traffic_sources` with `compare: true`). The same visitors buying less: find
   the step that fell, then steps 2 to 5 for that step and the days around the drop.
-- **The product page in depth:** the `product-page-audit` skill. **Finding products** (menu, search,
-  lists): `navigation-audit`.
+- **The product page in depth:** the `product-page-audit` skill. **The cart and checkout in depth**
+  (every field, delivery and payment method): `checkout-audit`. **Finding products** (menu, search,
+  lists): `navigation-audit`. **The whole shop in one report:** `full-audit`.
 - **Before and after:** once changes are live, run the audit again on a period of the same length
   that starts on the change day, with `tracking_calendar` for both, and compare the same steps, each
   with its base. At least 200 sessions and 10 orders in each period before a verdict.

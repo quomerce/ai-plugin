@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Quomerce MCP server (https://api.quomerce.com/mcp) and an app that can write a file or show an HTML page. A browser tool (Playwright MCP or the app's own browser) reads the live shop and takes its screenshots; Quomerce SQL and Node.js help.
 metadata:
   author: Quomerce
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Product page audit
@@ -177,8 +177,8 @@ report again.
   the same report with the parts found, without the plan columns.
 - **One part** ("are our delivery costs clear?", "does the size choice work?"): steps 1 and 2 for
   what concerns it, steps 3 to 6 for that part, the same report with one part.
-- **After the cart** (cart, checkout, payment): the `purchase-path-audit` skill. **Finding the
-  product** (menu, search, lists): `navigation-audit`.
+- **After the cart** (cart, checkout, payment): the `checkout-audit` skill. **Finding the product**
+  (menu, search, lists): `navigation-audit`. **The whole shop in one report:** `full-audit`.
 - **Before and after:** once changes are live, run the audit again on a period of the same length
   that starts on the change day, with `tracking_calendar` for both, and compare the same figures,
   each with its base.

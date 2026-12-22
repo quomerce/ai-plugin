@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Quomerce MCP server (https://api.quomerce.com/mcp). Quomerce SQL is on for most accounts; without it the skill answers from the tracking tools.
 metadata:
   author: Quomerce
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Quick data question
