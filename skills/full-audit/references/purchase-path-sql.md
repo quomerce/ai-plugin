@@ -1,3 +1,5 @@
+<!-- Copied from shared/purchase-path-sql.md by scripts/sync-shared.mjs. Edit that file, not this one. -->
+
 # Queries for the purchase path
 
 For `sql_query`, one website at a time. `{tz:String}` and `{currency:String}` are filled in with the
@@ -6,7 +8,7 @@ shop's own. Every table holds consented, non-bot visits only, as the dashboard c
 Filter on time first, and write `IN (SELECT …)`, not `IN table`. Replace the `<…>` parts with literal
 values: the checker does not accept `WITH 10 AS name`. One website runs at most two queries at a
 time: send them one after another. Without SQL, take the same figures from the tools named under
-each query. The product page's queries are in `references/product-page.md`; `sql_schema` has more
+each query. The product page's queries are in the product page checklist; `sql_schema` has more
 recipes (`abandoned_checkouts_value`, `payment_retries`, `funnel_in_order`).
 
 ## Basket size

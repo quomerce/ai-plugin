@@ -21,9 +21,13 @@ const root = new URL('..', import.meta.url).pathname;
 const check = process.argv.includes('--check');
 
 // Shared files only some skills use. Every other shared file goes to every skill.
-const AUDITS = ['navigation-audit', 'product-page-audit', 'purchase-path-audit'];
+const AUDITS = ['navigation-audit', 'product-page-audit', 'purchase-path-audit', 'full-audit'];
 const ONLY = {
-  'product-page.md': ['product-page-audit', 'purchase-path-audit'],
+  'product-page.md': ['product-page-audit', 'purchase-path-audit', 'full-audit'],
+  'navigation-areas.md': ['navigation-audit', 'full-audit'],
+  'navigation-sql.md': ['navigation-audit', 'full-audit'],
+  'purchase-path-stages.md': ['purchase-path-audit', 'full-audit'],
+  'purchase-path-sql.md': ['purchase-path-audit', 'full-audit'],
   'live-testing.md': AUDITS,
   'report-design.md': AUDITS,
   'report-template.html': AUDITS,

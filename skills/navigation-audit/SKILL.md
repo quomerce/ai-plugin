@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Quomerce MCP server (https://api.quomerce.com/mcp) and an app that can write a file or show an HTML page. A browser tool (Playwright MCP or the app's own browser) reads the live shop and takes its screenshots; Quomerce SQL and Node.js help.
 metadata:
   author: Quomerce
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Navigation and layout audit
@@ -22,7 +22,7 @@ Taste is not a finding. "The menu looks dated" is out; "4 taps to the second-bus
 shoppers in recordings do it twice" is in.
 
 Read `references/quomerce-basics.md` before the first Quomerce call, `references/live-testing.md`
-before you open the shop, `references/sql.md` before writing SQL, `references/areas.md` for what to
+before you open the shop, `references/navigation-sql.md` before writing SQL, `references/navigation-areas.md` for what to
 check in each area, and `references/report-design.md` before you write the report.
 
 ## 1. The shop, the period, the reader
@@ -50,12 +50,12 @@ Before any page, learn where shoppers come in and where they go next. Call these
 | `tracking_traffic_sources`, then `tracking_entry_pages` with `channel: "paid_search"` (and `paid_social`) | the paid landings, and how they do against the shop |
 | `tracking_leaks` | `paid_landing` and `broken_page` leaks are navigation leads with recordings |
 | `tracking_behaviours` (no `key`) | `list_ping_pong` (three or more products opened from a list and left within seconds) and `dead_end` (a page left at once for the one before), with where they happen and whether they convert worse; `seen_in_recordings` for layout problems already seen |
-| SQL, `references/sql.md` | search use and what it does to buying; "not found" pages; how deep shoppers page through lists |
+| SQL, `references/navigation-sql.md` | search use and what it does to buying; "not found" pages; how deep shoppers page through lists |
 
 From this, write down in a few lines: the share of phones, the doors in order, the page type after
 which most shoppers leave, and **the four to seven areas to dig into**, the most shoppers first. The
 usual areas are search, category lists, the menu, the home page, the product page, paid landings,
-content pages and broken links (`references/areas.md`). Skip an area the data shows works.
+content pages and broken links (`references/navigation-areas.md`). Skip an area the data shows works.
 
 ## 3. Read the shop as a shopper
 
@@ -160,8 +160,8 @@ not the report again.
   and 2 for what concerns it, steps 3 to 6 for that area, and the same report with one area,
   without the plan columns.
 - **Product pages in depth** ("why do shoppers not add to cart?"): the `product-page-audit` skill.
-  **From the cart to the order** (cart, checkout, payment): `purchase-path-audit`. This audit keeps
-  the product page's layout on phones as one area.
+  **From the cart to the order** (cart, checkout, payment): `purchase-path-audit`. **The whole shop in one
+  report:** `full-audit`. This audit keeps the product page's layout on phones as one area.
 - **Before and after:** once changes are live, run the audit again on a period of the same length
   that starts on the change day, with `tracking_calendar` for both, and compare the same figures,
   each with its base.

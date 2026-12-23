@@ -7,7 +7,7 @@ paper, white sheets on hairlines, near-black green ink; jade for links and actio
 data, the bright mint only on the dark cover. Geist for text, Urbanist for titles and big figures,
 the Quomerce mark and wordmark at the top and bottom. It reads on a phone, follows the reader's light
 or dark setting. Every Quomerce audit (navigation,
-purchase path, product page) uses it; only the report's name, title and section names differ (see
+purchase path, product page, full audit) uses it; only the report's name, title and section names differ (see
 **Fixed labels**).
 
 Keep it as it is: the `<style>`, the icon sprite, the colours, fonts and the logo. Add no scripts,
@@ -35,7 +35,7 @@ that needs something the components do not have is said in words, not with new C
 the pictures in `images/` next to the file and send the folder, or embed them as `data:` URIs.
 
 **Title:** two to four words, the report's name and the shop: "Audyt nawigacji myshop.pl",
-"Purchase path audit myshop.com", "Audyt karty produktu myshop.pl".
+"Purchase path audit myshop.com", "Audyt karty produktu myshop.pl", "Pełny audyt myshop.pl".
 
 ## Components
 
@@ -115,14 +115,18 @@ the mark is `#qm-logo`.
 | Report name: navigation | Navigation audit | Audyt nawigacji | Navigations-Audit |
 | Report name: purchase path | Purchase path audit | Audyt ścieżki zakupu | Kaufprozess-Audit |
 | Report name: product page | Product page audit | Audyt karty produktu | Produktseiten-Audit |
+| Report name: full audit | Full audit | Pełny audyt | Komplett-Audit |
 | Title: navigation | Navigation and layout audit | Audyt nawigacji i layoutu | Audit von Navigation und Layout |
 | Title: purchase path | From product to order: purchase path audit | Od produktu do zamówienia: audyt ścieżki zakupu | Vom Produkt zur Bestellung: Audit des Kaufprozesses |
 | Title: product page | From a view to the cart: product page audit | Od wejścia do koszyka: audyt karty produktu | Vom Aufruf in den Warenkorb: Produktseiten-Audit |
+| Title: full audit | From the first page to the order: full shop audit | Od pierwszej strony do zamówienia: pełny audyt sklepu | Von der ersten Seite zur Bestellung: Komplett-Audit des Shops |
 | Cover meta | Period · Sessions · Orders · Prepared by | Okres · Sesje · Zamówienia · Przygotował(a) | Zeitraum · Sitzungen · Bestellungen · Erstellt von |
 | Sections | Summary · Contents · Where the data comes from | Podsumowanie · Spis treści · Skąd dane | Zusammenfassung · Inhalt · Woher die Daten stammen |
 | Map section: navigation | How shoppers move through the shop | Jak klienci poruszają się po sklepie | Wie Kunden sich durch den Shop bewegen |
 | Map section: purchase path | How shoppers go from product to order | Jak klienci przechodzą od produktu do zamówienia | Wie Kunden vom Produkt zur Bestellung gehen |
 | Map section: product page | How shoppers use product pages | Jak klienci korzystają z kart produktu | Wie Kunden Produktseiten nutzen |
+| Map section: full audit | How shoppers go from the first page to the order | Jak klienci przechodzą od pierwszej strony do zamówienia | Wie Kunden von der ersten Seite zur Bestellung gehen |
+| Parts: full audit | Finding the product · The product page · From the cart to the order | Znalezienie produktu · Karta produktu · Od koszyka do zamówienia | Das Produkt finden · Die Produktseite · Vom Warenkorb zur Bestellung |
 | Top changes | The changes with the most impact, in order | Zmiany o największym wpływie, w kolejności | Die wirksamsten Änderungen, nach Reihenfolge |
 | Blocks | What we see · Where to see it · What to change | Co widać · Gdzie to zobaczyć · Co zmienić | Was wir sehen · Wo man es sieht · Was zu ändern ist |
 | Links | Recording: · Page: · Heatmap: · Open in Quomerce | Nagranie: · Strona: · Heatmapa: · Otwórz w Quomerce | Aufnahme: · Seite: · Heatmap: · In Quomerce öffnen |
@@ -133,6 +137,7 @@ the mark is `#qm-logo`.
 | Plan columns: navigation | Settings and content · Theme or templates · Structure, addresses, product data | Ustawienia i treści · Motyw lub szablony · Struktura, adresy, dane produktów | Einstellungen und Inhalte · Theme oder Vorlagen · Struktur, Adressen, Produktdaten |
 | Plan columns: purchase path | Settings and content · Theme or templates · Checkout, payments, integrations | Ustawienia i treści · Motyw lub szablony · Checkout, płatności, integracje | Einstellungen und Inhalte · Theme oder Vorlagen · Checkout, Zahlungen, Integrationen |
 | Plan columns: product page | Settings and content · Theme or templates · Product data and structure | Ustawienia i treści · Motyw lub szablony · Dane produktów i struktura | Einstellungen und Inhalte · Theme oder Vorlagen · Produktdaten und Struktur |
+| Plan columns: full audit | Settings and content · Theme or templates · Structure, checkout, integrations | Ustawienia i treści · Motyw lub szablony · Struktura, checkout, integracje | Einstellungen und Inhalte · Theme oder Vorlagen · Struktur, Checkout, Integrationen |
 | End | Limits of this analysis · Sources · Recordings · Quomerce reports used · Shop pages | Ograniczenia analizy · Źródła · Nagrania sesji · Raporty Quomerce użyte w audycie · Strony sklepu | Grenzen dieser Analyse · Quellen · Aufnahmen · Verwendete Quomerce-Berichte · Shop-Seiten |
 | Sign-in note | Recordings open after signing in to Quomerce. | Nagrania otwierają się po zalogowaniu do Quomerce. | Aufnahmen öffnen sich nach der Anmeldung bei Quomerce. |
 | Footer | Prepared with Quomerce from recordings of real shoppers and the live shop. | Przygotowano w Quomerce na podstawie nagrań prawdziwych klientów i żywej strony sklepu. | Mit Quomerce erstellt, aus Aufnahmen echter Kunden und dem Live-Shop. |

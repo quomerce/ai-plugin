@@ -2,8 +2,9 @@
 
 Your AI assistant watches real shoppers on your shop, tries the shop itself, and writes an audit as
 a Quomerce report you can hand to your team: **how shoppers find their way** (navigation), **why
-they open a product and do not add it to the cart** (product pages), and **where shoppers who meant
-to buy are lost between the cart and the order** (the purchase path).
+they open a product and do not add it to the cart** (product pages), **where shoppers who meant
+to buy are lost between the cart and the order** (the purchase path), or **all of it in one report**
+(full audit).
 
 It connects your assistant to [Quomerce](https://www.quomerce.com), which records what visitors do on
 your shop: every visit as a story and a replay, the checkout, errors and orders. The assistant reads
@@ -21,7 +22,8 @@ and connects to MCP servers. See [Install](#install).
 |---|---|---|
 | [`navigation-audit`](skills/navigation-audit/SKILL.md) | "Audit the navigation of myshop.com." "Why do people leave our category pages?" "Is our search any good on phones?" | Maps where shoppers come in and where they go next, reads the heatmaps of the main pages, watches recordings, reads the menu, search, lists and product page on a phone, and writes the changes that help shoppers find what they came for. |
 | [`product-page-audit`](skills/product-page-audit/SKILL.md) | "Audit our product pages." "Why do people look at products and not add them to the cart?" "Why does this product not sell?" | Finds the products viewed most and added least, presses of the buy button that added nothing, sold-out pages and the questions shoppers leave the page to answer (delivery, returns, sizes), reads the heatmaps, watches recordings and checks the pages on a phone. |
-| [`purchase-path-audit`](skills/purchase-path-audit/SKILL.md) | "Audit our checkout." "Why do people abandon the cart?" "Why do payments fail?" "Where does our funnel leak?" | Follows shoppers from the cart through the checkout form, delivery, signing in and payment to the order, field by field and method by method, watches the ones who stopped, and walks the same way on your shop as a guest, stopping before the order. |
+| [`purchase-path-audit`](skills/purchase-path-audit/SKILL.md) | "Audit our checkout." "Why do people abandon the cart?" "Why do payments fail?" "Which checkout field loses people?" "Where does our funnel leak?" | Follows shoppers from the cart through the checkout form, delivery, signing in and payment to the order, field by field and method by method, watches the ones who stopped, and walks the same way on your shop as a guest, trying every delivery and payment method up to the payment page, stopping before the order. |
+| [`full-audit`](skills/full-audit/SKILL.md) | "Do a full audit of myshop.com." "Audit the whole shop." "Everything that stops people from buying, in one report." | Runs the navigation, product page and purchase path audits together and writes one report that follows shoppers from the first page to the order: each problem once, ranked across the whole shop, with one plan. Takes the longest; works best in an app with subagents. |
 | [`data-query`](skills/data-query/SKILL.md) | "How many orders came from phones last week?" "At what hours do people buy?" "How long do buyers take to decide?" | Answers a quick question with a figure: from Quomerce's own tools where one fits, otherwise with a query over your shop's data, and says the period and what was counted. No report. |
 
 Each audit writes a report in the Quomerce design: the top changes in order, the evidence for each
@@ -159,7 +161,8 @@ live.
 skills/                 the skills, in the Agent Skills format
   navigation-audit/
   product-page-audit/
-  purchase-path-audit/  each with assets/report-template.html (the Quomerce report) and
+  purchase-path-audit/
+  full-audit/           each with assets/report-template.html (the Quomerce report) and
                         scripts/build-report.mjs (fills it, embeds the pictures)
   data-query/           quick questions answered with a figure, no report
 agents/                 two helpers for apps that run subagents: session-watcher, shop-tester
